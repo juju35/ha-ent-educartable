@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3 - 2026-11-29
+
+### Fixes
+- Notifications: the notify actions offered in the options (and in the panel's Settings tab) now include the notify entities that newer platforms create (the Telegram bot, the companion apps), not only the `notify.<name>` services, and they are sent with `notify.send_message`. A Telegram bot could not be picked at all before: it registers an entity, not a service.
+
 ## 1.2.2 - 2026-11-29
 
 ### Fixes

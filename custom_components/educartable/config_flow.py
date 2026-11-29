@@ -241,11 +241,12 @@ def panel_tabs(options: Mapping[str, Any]) -> list[str]:
 
 
 def notify_choices(hass: HomeAssistant, current: list[str]) -> list[str]:
-    return sorted(
-        {f"notify.{name}" for name in hass.services.async_services_for_domain("notify")}
-        - {"notify.send_message", "notify.persistent_notification"}
-        | set(current)
-    )
+    """The notify actions offered: services, and the notify entities newer platforms create (Telegram, a phone)."""
+    services = {f"notify.{name}" for name in hass.services.async_services_for_domain("notify")}
+    # A Telegram bot or a companion app registers a notify entity, not a notify.<name> service: without them
+    # the list had nothing that reaches those.
+    entities = set(hass.states.async_entity_ids("notify"))
+    return sorted((services - {"notify.send_message", "notify.persistent_notification"}) | entities | set(current))
 
 
 def options_schema(hass: HomeAssistant, options: Mapping[str, Any]) -> vol.Schema:
