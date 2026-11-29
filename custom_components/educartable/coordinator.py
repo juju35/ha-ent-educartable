@@ -838,19 +838,27 @@ class EducartableCoordinator(DataUpdateCoordinator[EducartableData]):
         title = text(f"notify_{kind}", child=data.get("child") or "")
         parts = (data.get("title"), data.get("subject") or data.get("author") or data.get("year"), data.get("due"))
         message = " · ".join(p for p in parts if p)
+        payload = {"title": title, "message": message or title, "data": {"tag": f"{kind}_{data['id']}"}}
         for service in self.notify_services:
             target = service.removeprefix("notify.")
-            if not self.hass.services.has_service("notify", target):
-                _LOGGER.warning("Notify action notify.%s not found", target)
-                continue
+            entity = f"notify.{target}"
             try:
-                await self.hass.services.async_call(
-                    "notify",
-                    target,
-                    {"title": title, "message": message or title, "data": {"tag": f"{kind}_{data['id']}"}},
-                )
+                if self.hass.states.get(entity) is not None:
+                    # A notify entity (the Telegram bot, a phone…): the generic action takes it as target, and
+                    # only a title and a message (no data, so no tag); an entity wins over a service of that name.
+                    await self.hass.services.async_call(
+                        "notify",
+                        "send_message",
+                        {"title": payload["title"], "message": payload["message"]},
+                        target={"entity_id": entity},
+                    )
+                    continue
+                if not self.hass.services.has_service("notify", target):
+                    _LOGGER.warning("Notify action notify.%s not found", target)
+                    continue
+                await self.hass.services.async_call("notify", target, payload)
             except Exception:  # noqa: BLE001 - a broken notifier must not stop the others
-                _LOGGER.exception("Could not notify with notify.%s", target)
+                _LOGGER.exception("Could not notify with %s", service)
 
     # ── Actions on the portal ───────────────────────────────────────────────────────────────────────────────
 

@@ -13,10 +13,12 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.educartable.api import EducartableAuthError, EducartableError, EducartableUnavailableError
+from custom_components.educartable.config_flow import notify_choices
 from custom_components.educartable.const import DOMAIN
 from custom_components.educartable.diagnostics import async_get_config_entry_diagnostics
 
@@ -496,6 +498,49 @@ async def test_new_liaison_message_fires_an_event(hass: HomeAssistant, api) -> N
     await hass.async_block_till_done()
     assert [e.data["id"] for e in events] == ["c3"]
     assert events[0].data["achievement"] == "sign"
+
+
+def test_notify_choices_offer_services_and_entities(hass: HomeAssistant) -> None:
+    """The Telegram bot and the phones register a notify entity, not a notify.<name> service."""
+    hass.states.async_set("notify.telegram_parent", "ok")
+    hass.services.async_register("notify", "mobile_app_phone", lambda call: None)
+    choices = notify_choices(hass, ["notify.gone_from_ha"])
+    assert "notify.telegram_parent" in choices
+    assert "notify.mobile_app_phone" in choices
+    assert "notify.gone_from_ha" in choices  # an option already chosen is kept
+    assert "notify.persistent_notification" not in choices
+
+
+async def test_notify_goes_through_a_notify_entity(hass: HomeAssistant, api) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="p1",
+        title="Educartable · Parent Test",
+        data={CONF_USERNAME: "parent", CONF_PASSWORD: "secret"},
+        options={"scan_interval": 30, "homework_days": 14, "notify_services": ["notify.telegram_parent"]},
+    )
+    entry.add_to_hass(hass)
+    hass.states.async_set("notify.telegram_parent", "ok")
+    calls: list[Any] = []
+
+    async def send(call: Any) -> None:
+        calls.append(call.data)
+
+    # The schema of Home Assistant's own notify.send_message: a title and a message, nothing else
+    hass.services.async_register(
+        "notify",
+        "send_message",
+        send,
+        schema=cv.make_entity_service_schema({vol.Required("message"): cv.string, vol.Optional("title"): cv.string}),
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    api["api"].extra_carnet.append({"id": "c3", "title": "Photos", "achievement": "sign", "achievements": []})
+    await hass.services.async_call(DOMAIN, "refresh", {}, blocking=True)
+    await hass.async_block_till_done()
+    assert calls and calls[0]["entity_id"] == ["notify.telegram_parent"]
+    assert "data" not in calls[0]  # refused by its schema
+    assert calls[0]["title"]
 
 
 async def test_file_view_serves_a_media_to_admins(hass: HomeAssistant, api, hass_client) -> None:
