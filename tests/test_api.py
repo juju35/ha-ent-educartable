@@ -17,6 +17,8 @@ from custom_components.educartable.coordinator import (
     _homework,
     _message,
     _pupil,
+    _ticked,
+    _ticking_records_the_message,
     parse_when,
     plain_text,
 )
@@ -63,6 +65,78 @@ def test_homework_to_check_is_ticked_pupil_by_pupil() -> None:
     assert (first["done"], first["recipient_id"]) == (True, "11")
     assert (second["done"], second["recipient_id"]) == (False, "12")
     assert _homework(raw, "3")["recipient_id"] == ""
+
+
+def test_homework_done_follows_the_family_box_not_the_achievement() -> None:
+    """The portal ticks its box pupil by pupil: its task list and its card read `recipients[].checked`."""
+    raw: dict[str, Any] = {
+        "id": "h4",
+        "achievement": "read",
+        "achievements": [7],
+        "recipients": [{"model": "Pupil", "key": 1, "id": 11, "checked": 0}],
+    }
+    # Read by the child, but the family has not ticked it: the portal shows it as still to do.
+    assert _homework(raw, "1")["done"] is False
+    # Ticked by the family, not read: the portal shows it as done.
+    ticked = {**raw, "achievements": [], "recipients": [{"model": "Pupil", "key": 1, "id": 11, "checked": 1}]}
+    assert _homework(ticked, "1")["done"] is True
+
+
+def test_homework_keeps_the_lessons_boxes() -> None:
+    raw = {
+        "id": "h5",
+        "achievement": "check",
+        "recipients": [
+            {"model": "Pupil", "key": 1, "id": 11, "checked": 1},
+            {"model": "Pupil", "key": 2, "id": 12, "checked": 0},
+            {"model": "Classroom", "key": 9, "id": 19, "checked": 1},
+        ],
+    }
+    assert _homework(raw, "1")["recipients"] == [{"key": "1", "checked": True}, {"key": "2", "checked": False}]
+
+
+def test_ticking_the_last_box_records_the_message() -> None:
+    """As the portal's app does: the message is recorded when its last box is ticked."""
+    lesson: dict[str, Any] = {
+        "achievement": "check",
+        "done": False,
+        "recipients": [{"key": "1", "checked": True}, {"key": "2", "checked": False}],
+    }
+    assert _ticking_records_the_message(lesson, "2", True) is True
+    assert _ticking_records_the_message(lesson, "2", False) is False  # unticking records nothing
+    another_left = {**lesson, "recipients": [{"key": "1", "checked": False}, {"key": "2", "checked": False}]}
+    assert _ticking_records_the_message(another_left, "2", True) is False  # a box is still unchecked
+    assert _ticking_records_the_message({**lesson, "done": True}, "2", True) is False  # already ticked
+    assert _ticking_records_the_message({**lesson, "achieved": True}, "2", True) is False  # already recorded
+    assert _ticking_records_the_message({**lesson, "achievement": "read"}, "2", True) is False
+    assert _ticking_records_the_message({**lesson, "recipients": []}, "2", True) is False
+
+
+def _one_lesson() -> dict[str, Any]:
+    """The same lesson as each of two children sees it: their own box, both unchecked."""
+    return {
+        "id": "h6",
+        "achievement": "check",
+        "done": False,
+        "achieved": False,
+        "recipients": [{"key": "1", "checked": False}, {"key": "2", "checked": False}],
+    }
+
+
+def test_ticking_reaches_the_other_children_and_the_message_once_recorded() -> None:
+    homework = {"1": [_one_lesson()], "2": [_one_lesson()]}
+    after = _ticked(homework, "h6", "1", True, False)
+    assert after["1"][0]["done"] is True  # the child who ticked
+    assert after["2"][0]["done"] is False  # the brother's own box is still unchecked
+    assert after["2"][0]["recipients"][0]["checked"] is True  # but he sees the shared box
+    assert homework["2"][0]["recipients"][0]["checked"] is False  # the old data is left alone
+    # He then ticks his own box: it is the last one, so the message is recorded and shows for both
+    assert _ticking_records_the_message(after["2"][0], "2", True) is True
+    after = _ticked(after, "h6", "2", True, True)
+    assert [after[p][0]["achieved"] for p in ("1", "2")] == [True, True]
+    # A child with no box of the lesson follows the message
+    homework = {"1": [_one_lesson()], "3": [{**_one_lesson(), "done": False}]}
+    assert _ticked(homework, "h6", "1", True, True)["3"][0]["done"] is True
 
 
 def test_message_to_sign_follows_its_achievement() -> None:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 - 2026-11-29
+
+### Fixes
+- Homework that asks to be checked: ticking its last box now also records the message itself, as the portal's own card does (the integration only ticked the pupil's box, so the message stayed undone on the portal's side).
+- Homework: the done box is now read from the pupil's recipient entry, as the portal's own task list and card do. Ticking a homework in Home Assistant used to come back unticked at the next update, because the message's achievement was read instead: the box looked set until Home Assistant restarted, then the homework showed as to do again. A homework read but never ticked now counts as to do, as on the portal.
+
 ## 1.2.1 - 2026-11-27
 
 ### Fixes

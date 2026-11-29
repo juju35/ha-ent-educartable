@@ -446,7 +446,11 @@ async def test_tick_homework_from_the_todo_list_and_the_websocket(hass: HomeAssi
         target={"entity_id": todo.entity_id},
         blocking=True,
     )
-    assert api["api"].calls == [("check", "p1", "h1", "r9", True)]
+    # Ticking the last box of a "check" homework records the message too, as the portal's card does.
+    assert api["api"].calls == [
+        ("achieve", "p1", "h1", "check", "Pupil", ["e1"]),
+        ("check", "p1", "h1", "r9", True),
+    ]
     assert hass.states.get("sensor.alice_test_homework_to_do").state == "0"
     client = await hass_ws_client(hass)
     await client.send_json(

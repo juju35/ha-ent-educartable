@@ -296,14 +296,29 @@ def _common(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _ticking_records_the_message(item: dict[str, Any], pupil_id: str, done: bool) -> bool:
+    """True when this tick leaves no unchecked box, on a homework that asks to be checked.
+
+    The portal's app then records the message itself (*Le message a été automatiquement marqué comme
+    "Fait"*). The integration used to tick the box and nothing else, so a "check" homework stayed undone
+    on the message itself.
+    """
+    # Already recorded (an untick leaves it recorded): the portal's card counts its unchecked boxes, so a box
+    # ticked again after that counts nothing and must not send a second achievement.
+    if not done or item.get("done") or item.get("achieved") or item.get("achievement") != "check":
+        return False
+    recipients = item.get("recipients") or []
+    return bool(recipients) and not [r for r in recipients if not r["checked"] and r["key"] != pupil_id]
+
+
 def _homework(raw: dict[str, Any], pupil_id: str = "") -> dict[str, Any]:
     item = _common(raw)
     recipient = next((r for r in _pupil_recipients(raw) if _str(r.get("key")) == pupil_id), None)
-    if item["achievement"] == "check" and recipient is not None:
-        # "To do": ticked pupil by pupil in its recipients.
-        done = bool(recipient.get("checked"))
-    else:
-        done = item["achieved"]
+    # The family's own "done" box is ticked pupil by pupil in the lesson's recipients: the portal's task list
+    # and its card read exactly that field, and the check endpoint writes it. Reading anything else makes the
+    # box come back unticked at the next update. Without a recipient row for that pupil, fall back on the
+    # message's own achievement (read, signed…).
+    done = bool(recipient.get("checked")) if recipient is not None else item["achieved"]
     subject = raw.get("subject")
     return {
         **item,
@@ -311,6 +326,8 @@ def _homework(raw: dict[str, Any], pupil_id: str = "") -> dict[str, Any]:
         "due": _iso(raw.get("date")),
         "done": done,
         "recipient_id": _str(recipient.get("id")) if recipient else "",
+        # The lesson's boxes, as the portal keeps them: ticking the last one also records the message itself.
+        "recipients": [{"key": _str(r.get("key")), "checked": bool(r.get("checked"))} for r in _pupil_recipients(raw)],
         # Online exercises (named from the catalogue once read) and revisions to learn with the app's games.
         "exercises": _exercise_keys(raw),
         "revisions": _revisions(raw),
@@ -889,10 +906,16 @@ class EducartableCoordinator(DataUpdateCoordinator[EducartableData]):
             raise EducartableError("unknown homework")
         if not item["recipient_id"]:
             raise EducartableError("this homework cannot be ticked")
-        await self.api.check(self._parent_id(), homework_id, item["recipient_id"], done)
-        homework = dict(self.data.homework)
-        homework[pupil_id] = [{**h, "done": done} if h["id"] == homework_id else h for h in homework[pupil_id]]
-        self.data = replace(self.data, homework=homework)
+        parent_id = self._parent_id()
+        records = _ticking_records_the_message(item, pupil_id, done)
+        if records:
+            # The last box of a homework that asks to be checked: the message is recorded as done too.
+            await self.api.achieve(
+                parent_id, homework_id, "check", "Pupil", [r["key"] for r in item.get("recipients") or []]
+            )
+        await self.api.check(parent_id, homework_id, item["recipient_id"], done)
+        # The lesson is one per family: every child's copy gets the box, so the next child to tick it sees it.
+        self.data = replace(self.data, homework=_ticked(dict(self.data.homework), homework_id, pupil_id, done, records))
         self.async_update_listeners()
 
     def _patch_messages(self, message_id: str, change: dict[str, Any]) -> None:
@@ -1206,3 +1229,33 @@ class EducartableCoordinator(DataUpdateCoordinator[EducartableData]):
 
 def _achieved(message: dict[str, Any]) -> dict[str, Any]:
     return {**message, "achieved": True, "to_sign": False, "to_do": False}
+
+
+def _ticked(
+    homework: dict[str, list[dict[str, Any]]], homework_id: str, pupil_id: str, done: bool, recorded: bool
+) -> dict[str, list[dict[str, Any]]]:
+    """Every child's copy of the lesson, that pupil's box set and, when it was recorded, the message.
+
+    A lesson is shared by the children of its recipients: one box each, one message for all of them, so each
+    copy keeps the `done` its own box gives it while a recorded message shows on all of them.
+    """
+    copies: dict[str, list[dict[str, Any]]] = {}
+    for child, items in homework.items():
+        patched: list[dict[str, Any]] = []
+        for item in items:
+            if item["id"] != homework_id:
+                patched.append(item)
+                continue
+            recipients = [{**r, "checked": done} if r["key"] == pupil_id else r for r in item.get("recipients") or []]
+            own = next((r for r in recipients if r["key"] == child), None)
+            patched.append(
+                {
+                    **item,
+                    "recipients": recipients,
+                    # Without a box of its own, a child's homework is done when the message is (see _homework)
+                    "done": bool(own["checked"]) if own is not None else item["done"] or recorded,
+                    "achieved": item["achieved"] or recorded,
+                }
+            )
+        copies[child] = patched
+    return copies
