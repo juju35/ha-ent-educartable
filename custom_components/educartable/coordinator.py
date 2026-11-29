@@ -1252,7 +1252,8 @@ def _ticked(
                 {
                     **item,
                     "recipients": recipients,
-                    "done": bool(own["checked"]) if own is not None else item["done"],
+                    # Without a box of its own, a child's homework is done when the message is (see _homework)
+                    "done": bool(own["checked"]) if own is not None else item["done"] or recorded,
                     "achieved": item["achieved"] or recorded,
                 }
             )

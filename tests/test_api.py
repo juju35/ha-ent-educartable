@@ -134,6 +134,9 @@ def test_ticking_reaches_the_other_children_and_the_message_once_recorded() -> N
     assert _ticking_records_the_message(after["2"][0], "2", True) is True
     after = _ticked(after, "h6", "2", True, True)
     assert [after[p][0]["achieved"] for p in ("1", "2")] == [True, True]
+    # A child with no box of the lesson follows the message
+    homework = {"1": [_one_lesson()], "3": [{**_one_lesson(), "done": False}]}
+    assert _ticked(homework, "h6", "1", True, True)["3"][0]["done"] is True
 
 
 def test_message_to_sign_follows_its_achievement() -> None:
