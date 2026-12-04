@@ -1,5 +1,6 @@
 # ha-ent-educartable
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-ent-educartable/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-ent-educartable/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-ent-educartable/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-ent-educartable/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-ent-educartable)](https://github.com/juju35/ha-ent-educartable/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-ent-educartable/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/custom_components/educartable/brand/icon.png" alt="Educartable" width="120"></p>
 
@@ -49,6 +51,7 @@ This integration talks directly to the EDUMOOV family portal, so it needs no oth
 - Home Assistant 2026.6 or later
 - An Educartable family account (username, often your email, and password, given by the school)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -71,6 +74,7 @@ The card is **part of the integration**: at startup it is added to the dashboard
 ### Manual
 
 Copy `custom_components/educartable/` to `/config/custom_components/educartable/`, then restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
