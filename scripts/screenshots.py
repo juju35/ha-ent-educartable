@@ -802,7 +802,10 @@ def main():
 
     with sync_playwright() as p:
         chromium = os.environ.get("CHROMIUM_PATH")
-        browser = p.chromium.launch(executable_path=chromium) if chromium else p.chromium.launch()
+        # --disable-partial-raster: a repaint redraws whole tiles; with partial raster only the changed area is redrawn
+        # over the tile's previous content, so anti-aliased edges depended on the frames drawn before.
+        launch = {"executable_path": chromium} if chromium else {}
+        browser = p.chromium.launch(**launch, args=["--disable-partial-raster"])
         context = browser.new_context(
             device_scale_factor=2, viewport={"width": 1000, "height": 2400}, timezone_id="Europe/Paris", locale="en-GB"
         )
