@@ -66,4 +66,4 @@ export function pickerDefine(tag, Card, options) {
   return customElements.define(tag, lazy, options);
 }
 
-export var EDUCARTABLE_CARD_VERSION = '1.2.4';
+export var EDUCARTABLE_CARD_VERSION = '1.2.5';
