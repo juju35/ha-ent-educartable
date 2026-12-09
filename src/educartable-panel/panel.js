@@ -1277,7 +1277,7 @@ export class EducartablePanel extends HTMLElement {
 
   static _styles(A) {
     return [
-      ':host { display: block; min-height: 100vh; background: var(--primary-background-color); color: var(--primary-text-color); font-family: var(--paper-font-body1_-_font-family, inherit); }',
+      ':host { display: block; min-height: 100vh; background: transparent; color: var(--primary-text-color); font-family: var(--paper-font-body1_-_font-family, inherit); }',
       // Illustrated header (the card's banner, see window.Educartable.banner.styles), across the page.
       // The round buttons at the right edge, as on the other ha-* panels; the school corner just left of them.
       '.banner { margin: 0; --eo-scene-w: min(260px, 38%); --eo-btns: 0px; }',
