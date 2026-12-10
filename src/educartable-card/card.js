@@ -113,7 +113,8 @@ export class EducartableCard extends HTMLElement {
     // A new width (or the web font loaded): the status pill is fitted again, in the next frame.
     if (typeof ResizeObserver === 'function') {
       this._pillResize = this._pillResize || new ResizeObserver((entries) => {
-        var w = Math.round(entries[entries.length - 1].contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        var w = entries[entries.length - 1].contentRect.width;
         if (w === this._pillWidth) return;
         this._pillWidth = w;
         cancelAnimationFrame(this._pillFrame);
