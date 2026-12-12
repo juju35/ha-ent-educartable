@@ -66,11 +66,15 @@ export class EducartableCardEditor extends HTMLElement {
       this._form.addEventListener('value-changed', this._valueChanged.bind(this));
       this.appendChild(this._form);
     }
-    var lang = educartableLang(this._hass, this._config);
-    if (lang !== this._lang) {
-      this._lang = lang;
-      var t = educartableT(this._hass, this._config);
-      this._form.schema = educartableEditorSchema(t);
+    // The schema carries translated option labels: it is set again when they change too, e.g. once the language's
+    // translations have loaded after a first render in English, with a new label function so that the field names
+    // are translated again as well.
+    var t = educartableT(this._hass, this._config);
+    var schema = educartableEditorSchema(t);
+    var schemaKey = JSON.stringify([educartableLang(this._hass, this._config), schema, Object.values(EDUCARTABLE_EDITOR_KEYS).map((k) => t[k])]);
+    if (schemaKey !== this._schemaKey) {
+      this._schemaKey = schemaKey;
+      this._form.schema = schema;
       this._form.computeLabel = (field) => t[EDUCARTABLE_EDITOR_KEYS[field.name]] || field.name;
     }
     this._form.hass = this._hass;
