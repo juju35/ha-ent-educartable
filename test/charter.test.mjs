@@ -63,6 +63,8 @@ test('charter: no filled button — an outline on a see-through face, at rest an
   assert.match(card, /'\.act \{[^']*border-radius: 18px; background: transparent;' \+\s*' color: color-mix\(in srgb, ' \+ accent \+ ' 40%[^']*border: 1px solid color-mix\(in srgb, ' \+ accent \+ ' 60%, transparent\)/);
   assert.match(card, /'\.act\.ghost \{ color: var\(--primary-text-color\); border-color: color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\); \}'/);
   assert.ok(panel.includes("'.filter.on { color: color-mix(in srgb, ' + A + ' 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, ' + A + ' 60%, transparent); }'"));
+  // 13 px text on a 14 px line: the 22 px height of the former 12 px buttons.
+  assert.match(card, /'\.act \{[^']*font-size: 13px; font-weight: 500; line-height: 14px; cursor: pointer; padding: 3px 10px;/);
   // Tiles with a 10 px radius.
   for (const src of [card, panel]) for (const [, body] of src.matchAll(/'\.tile \{([^']*)'/g)) assert.match(body, /border-radius: 10px/);
 });

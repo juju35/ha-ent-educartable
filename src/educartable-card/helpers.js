@@ -574,8 +574,9 @@ export function educartableItemStyles(accent) {
     '.hw.done .check { color: var(--success-color, #43a047); }',
     '.check:focus-visible, .act:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }',
     // No filled button (ha-* charter): an outline on a see-through face. `.act` is the action of its block (accent
-    // outline, accent-tinted text), `.act.ghost` the neutral one (Cancel…); the padding already counted the outline.
-    '.act { flex: none; box-sizing: border-box; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; padding: 3px 10px; border-radius: 18px; background: transparent;' +
+    // outline, accent-tinted text), `.act.ghost` the neutral one (Cancel…); the padding already counted the outline, and a 14 px line keeps
+    // the 22 px height of the former 12 px text.
+    '.act { flex: none; box-sizing: border-box; font: inherit; font-size: 13px; font-weight: 500; line-height: 14px; cursor: pointer; padding: 3px 10px; border-radius: 18px; background: transparent;' +
       ' color: color-mix(in srgb, ' + accent + ' 40%, var(--primary-text-color, #212121)); border: 1px solid color-mix(in srgb, ' + accent + ' 60%, transparent); }',
     '.act:not(:disabled):hover { background: color-mix(in srgb, ' + accent + ' 8%, transparent); border-color: color-mix(in srgb, ' + accent + ' 40%, transparent); }',
     '.act:disabled { opacity: .6; cursor: default; }',
