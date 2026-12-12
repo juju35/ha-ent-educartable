@@ -528,7 +528,7 @@ export class EducartableCard extends HTMLElement {
       '@container eo-card (max-width: 200px) { .title-row .status { padding: 4px; } .status-text { display: none; } }',
       '.pad { padding: 4px 16px; }',
       '.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px; }',
-      '.tile { all: unset; box-sizing: border-box; cursor: pointer; display: block; min-width: 0; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); }',
+      '.tile { all: unset; box-sizing: border-box; cursor: pointer; display: block; min-width: 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--primary-text-color) 5%, transparent); }',
       '.tile:hover { background: color-mix(in srgb, var(--primary-text-color) 9%, transparent); }',
       '.tile:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }',
       '.tile.hot:hover { background: color-mix(in srgb, ' + A + ' 20%, transparent); }',

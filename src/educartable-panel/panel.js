@@ -1336,9 +1336,10 @@ export class EducartablePanel extends HTMLElement {
       // Child filter: All, then a chip per child with its initial.
       '.kids { display: flex; flex-wrap: wrap; gap: 8px; }',
       '.kid { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 18px; font-size: 13px;' +
-        ' color: var(--secondary-text-color); background: var(--card-background-color, #fff); border: 1px solid var(--divider-color, #e0e0e0); box-sizing: border-box; }',
+        ' color: var(--secondary-text-color); background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); box-sizing: border-box; }',
       '.kid:has(.avatar) { padding-left: 3px; }',
-      '.kid.on { color: var(--primary-text-color); border: 1.5px solid ' + A + '; }',
+      '.kid:hover { background: color-mix(in srgb, ' + A + ' 8%, transparent); border-color: color-mix(in srgb, ' + A + ' 40%, transparent); }',
+      '.kid.on { color: var(--primary-text-color); border-color: color-mix(in srgb, ' + A + ' 60%, transparent); }',
       '.kid:focus-visible { outline: 2px solid var(--primary-color); }',
       '.kid .badge { margin-left: 0; }',
       '.avatar { --c: ' + A + '; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 500;' +
@@ -1357,7 +1358,7 @@ export class EducartablePanel extends HTMLElement {
       '.wday:focus-visible { outline: 2px solid var(--primary-color); }',
       // Tiles of the chart: neutral surface, round tinted pastille with the count as badge, name + coloured state line.
       '.tiles { display: grid; gap: 12px; }',
-      '.tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 12px;' +
+      '.tile { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 10px;' +
         ' background: var(--card-background-color, #fff); border: 1px solid var(--divider-color, #e0e0e0); --c: #8a96a3; }',
       '.tile:not(.static):hover { border-color: color-mix(in srgb, var(--c) 55%, var(--divider-color, #e0e0e0)); }',
       '.tile:focus-visible { outline: 2px solid var(--primary-color); }',
@@ -1382,8 +1383,11 @@ export class EducartablePanel extends HTMLElement {
       '.bar span { display: block; height: 100%; border-radius: 2px; background: #f5a623; }',
       '.day.full .bar span { background: var(--success-color, #43a047); }',
       '.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }',
-      '.filter { all: unset; cursor: pointer; font-size: 13px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--divider-color, #e0e0e0); color: var(--secondary-text-color); }',
-      '.filter.on { color: color-mix(in srgb, ' + A + ' 60%, var(--primary-text-color)); border-color: color-mix(in srgb, ' + A + ' 50%, transparent); background: color-mix(in srgb, ' + A + ' 10%, transparent); }',
+      // No filled button (ha-* charter): an outline on a see-through face, the active one outlined in the accent.
+      '.filter { all: unset; box-sizing: border-box; cursor: pointer; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 18px; background: transparent;' +
+        ' border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }',
+      '.filter:hover { background: color-mix(in srgb, ' + A + ' 8%, transparent); border-color: color-mix(in srgb, ' + A + ' 40%, transparent); }',
+      '.filter.on { color: color-mix(in srgb, ' + A + ' 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, ' + A + ' 60%, transparent); }',
       '.toggle { margin-left: auto; font-size: 13px; color: var(--secondary-text-color); display: flex; align-items: center; gap: 6px; }',
       '.item-title { white-space: normal; }',
       '.popup { padding: 12px 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, ' + A + ' 40%, transparent); background: color-mix(in srgb, ' + A + ' 6%, var(--card-background-color, #fff)); }',
@@ -1419,9 +1423,10 @@ export class EducartablePanel extends HTMLElement {
       '.ql { font-size: 13px; }',
       '.qm { font-size: 11px; color: var(--secondary-text-color); }',
       '.opts { display: flex; flex-wrap: wrap; gap: 6px; }',
-      '.opt { all: unset; cursor: pointer; font-size: 12px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--divider-color, rgba(0,0,0,.2)); color: var(--primary-text-color); background: var(--card-background-color, #fff); }',
-      '.opt:hover:not(:disabled) { border-color: color-mix(in srgb, ' + A + ' 50%, transparent); }',
-      '.opt.on { color: color-mix(in srgb, ' + A + ' 60%, var(--primary-text-color)); border-color: ' + A + '; background: color-mix(in srgb, ' + A + ' 12%, var(--card-background-color, #fff)); }',
+      '.opt { all: unset; box-sizing: border-box; cursor: pointer; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 18px; background: transparent;' +
+        ' border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }',
+      '.opt:hover:not(:disabled) { background: color-mix(in srgb, ' + A + ' 8%, transparent); border-color: color-mix(in srgb, ' + A + ' 40%, transparent); }',
+      '.opt.on { color: color-mix(in srgb, ' + A + ' 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, ' + A + ' 60%, transparent); }',
       '.opt:disabled { cursor: default; opacity: .7; }',
       '.opt:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }',
       '.xfoot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }',
