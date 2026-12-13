@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-13
+
+### Features
+- New icon, in the shared style of the ha-* integrations: a rounded tile in the colour of its family, a white pictogram that says what it does and a round badge for the detail (mdi:bag-personal + mdi:pencil). The sidebar entry now shows `mdi:bag-personal` (was `mdi:book-open-variant`), the same pictogram as the icon.
+
 ## 1.2.8 - 2026-12-12
 
 ### Fixes
