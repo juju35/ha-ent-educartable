@@ -217,7 +217,7 @@ export class EducartablePanel extends HTMLElement {
       status: ".banner .status",
       acts: ".banner .hbtns > *",
       side: ".tb-side",
-      accent: window.Educartable?.accent || "#f28c1e",
+      accent: window.Educartable?.accent || "#47bc75",
       menu: () => ({ hass: this._hass, narrow: this._narrow, show: true }),
     });
   }

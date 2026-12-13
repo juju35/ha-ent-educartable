@@ -122,5 +122,5 @@ if (!customElements.get('educartable-mini-card')) {
   });
 }
 if (educartableDefined) {
-  console.info(`%c EDUCARTABLE-CARD %c v${EDUCARTABLE_CARD_VERSION} `, 'color:#fff;background:#f28c1e;font-weight:700', 'color:#f28c1e;background:#fff');
+  console.info(`%c EDUCARTABLE-CARD %c v${EDUCARTABLE_CARD_VERSION} `, 'color:#fff;background:#47bc75;font-weight:700', 'color:#47bc75;background:#fff');
 }
