@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 - 2026-12-13
+
+### Features
+- The card header icon is now the school bag (`mdi:bag-personal`) of the new integration icon and sidebar entry (was an open book).
+
 ## 1.3.0 - 2026-12-13
 
 ### Features
