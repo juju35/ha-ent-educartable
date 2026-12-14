@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Покажи заглавието",
   editor_show_refresh: "Покажи бутона за обновяване",
   editor_show_words: "Покажи бележника",
+  editor_show_read_words: "Показвай и вече прочетените или изпратени съобщения",
   editor_show_homework: "Покажи домашните",
   editor_show_done: "Покажи готовите домашни",
   editor_show_news: "Покажи новините",

@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Afișează titlul",
   editor_show_refresh: "Afișează butonul Reîmprospătează",
   editor_show_words: "Afișează carnetul",
+  editor_show_read_words: "Afișează și mesajele deja citite sau trimise",
   editor_show_homework: "Afișează temele",
   editor_show_done: "Afișează temele făcute",
   editor_show_news: "Afișează noutățile",

@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Cím megjelenítése",
   editor_show_refresh: "Frissítés gomb megjelenítése",
   editor_show_words: "Üzenőfüzet megjelenítése",
+  editor_show_read_words: "A már elolvasott vagy elküldött üzenetek megjelenítése is",
   editor_show_homework: "Házi feladatok megjelenítése",
   editor_show_done: "Kész feladatok megjelenítése",
   editor_show_news: "Hírek megjelenítése",

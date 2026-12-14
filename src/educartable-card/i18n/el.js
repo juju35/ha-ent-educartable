@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Εμφάνιση τίτλου",
   editor_show_refresh: "Εμφάνιση κουμπιού ανανέωσης",
   editor_show_words: "Εμφάνιση τετραδίου επικοινωνίας",
+  editor_show_read_words: "Εμφάνιση και των μηνυμάτων που έχουν ήδη διαβαστεί ή σταλεί",
   editor_show_homework: "Εμφάνιση εργασιών",
   editor_show_done: "Εμφάνιση ολοκληρωμένων εργασιών",
   editor_show_news: "Εμφάνιση νέων",

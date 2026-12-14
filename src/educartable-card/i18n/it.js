@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Mostra il titolo",
   editor_show_refresh: "Mostra il pulsante Aggiorna",
   editor_show_words: "Mostra il diario",
+  editor_show_read_words: "Mostra anche i messaggi già letti o inviati",
   editor_show_homework: "Mostra i compiti",
   editor_show_done: "Mostra i compiti fatti",
   editor_show_news: "Mostra le notizie",

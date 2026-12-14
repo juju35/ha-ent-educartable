@@ -66,6 +66,7 @@ export default {
   editor_show_title: 'Afficher le titre',
   editor_show_refresh: 'Afficher le bouton Actualiser',
   editor_show_words: 'Afficher le carnet de liaison',
+  editor_show_read_words: 'Afficher aussi les messages déjà lus ou envoyés',
   editor_show_homework: 'Afficher les devoirs',
   editor_show_done: 'Afficher les devoirs faits',
   editor_show_news: 'Afficher les actualités',

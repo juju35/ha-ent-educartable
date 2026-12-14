@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Показывать заголовок",
   editor_show_refresh: "Показывать кнопку обновления",
   editor_show_words: "Показывать дневник",
+  editor_show_read_words: "Показывать также уже прочитанные или отправленные сообщения",
   editor_show_homework: "Показывать домашние задания",
   editor_show_done: "Показывать выполненные задания",
   editor_show_news: "Показывать новости",

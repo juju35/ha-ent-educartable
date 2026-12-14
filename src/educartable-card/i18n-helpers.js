@@ -12,6 +12,7 @@ export var EDUCARTABLE_DEFAULTS = {
   show_title: true,
   show_refresh: true,
   show_words: true,
+  show_read_words: false,
   show_homework: true,
   show_done: true,
   show_news: true,

@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Vis titlen",
   editor_show_refresh: "Vis opdateringsknappen",
   editor_show_words: "Vis kontaktbogen",
+  editor_show_read_words: "Vis også beskeder, der allerede er læst eller sendt",
   editor_show_homework: "Vis lektierne",
   editor_show_done: "Vis udførte lektier",
   editor_show_news: "Vis nyhederne",
