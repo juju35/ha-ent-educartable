@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Pokaż tytuł",
   editor_show_refresh: "Pokaż przycisk Odśwież",
   editor_show_words: "Pokaż dzienniczek",
+  editor_show_read_words: "Pokaż też wiadomości już przeczytane lub wysłane",
   editor_show_homework: "Pokaż prace domowe",
   editor_show_done: "Pokaż zrobione prace",
   editor_show_news: "Pokaż aktualności",

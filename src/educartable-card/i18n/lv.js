@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Rādīt virsrakstu",
   editor_show_refresh: "Rādīt atsvaidzināšanas pogu",
   editor_show_words: "Rādīt dienasgrāmatu",
+  editor_show_read_words: "Rādīt arī jau izlasītās vai nosūtītās ziņas",
   editor_show_homework: "Rādīt mājasdarbus",
   editor_show_done: "Rādīt izpildītos mājasdarbus",
   editor_show_news: "Rādīt jaunumus",

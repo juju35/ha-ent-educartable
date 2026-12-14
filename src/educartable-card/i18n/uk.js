@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Показувати заголовок",
   editor_show_refresh: "Показувати кнопку оновлення",
   editor_show_words: "Показувати щоденник",
+  editor_show_read_words: "Показувати також уже прочитані або надіслані повідомлення",
   editor_show_homework: "Показувати домашні завдання",
   editor_show_done: "Показувати виконані завдання",
   editor_show_news: "Показувати новини",

@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Titel anzeigen",
   editor_show_refresh: "Aktualisieren-Schaltfläche anzeigen",
   editor_show_words: "Mitteilungsheft anzeigen",
+  editor_show_read_words: "Auch bereits gelesene oder gesendete Mitteilungen anzeigen",
   editor_show_homework: "Hausaufgaben anzeigen",
   editor_show_done: "Erledigte Hausaufgaben anzeigen",
   editor_show_news: "Neuigkeiten anzeigen",

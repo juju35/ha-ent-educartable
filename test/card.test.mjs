@@ -530,3 +530,28 @@ test('a homework shows its online exercises and revisions', () => {
   assert.match(row, /href="https:\/\/mobile\.educartable\.com\/"/);
   assert.doesNotMatch(E.educartableHomeworkRow({ ...hw, exercises: [], revisions: [] }, t, 'en', { full: true }), /learning/);
 });
+
+test('show_read_words lists the read, signed and sent liaison book messages after the pending ones', () => {
+  const card = Object.create(E.EducartableCard.prototype);
+  card._open = {};
+  card._locale = () => 'en';
+  const t = E.educartableT(null, {});
+  const words = [
+    { id: 'r', title: 'Read', achievement: 'read', achieved: true, signed: true },
+    { id: 'p', title: 'Pending', achievement: 'sign', achieved: false, signed: false },
+    { id: 's', title: 'Sent', mine: true, achievement: '', achieved: false, signed: true },
+  ];
+  const data = { entryId: 'abc', words, homework: [], news: [], children: [] };
+  const ids = (html) => [...html.matchAll(/class="item-title">([^<]+)</g)].map((m) => m[1]);
+  card._config = { show_words: true, show_read_words: false, max_items: 5 };
+  assert.deepEqual(ids(card._renderSections(t, data)), ['Pending']);
+  card._config = { show_words: true, show_read_words: true, max_items: 5 };
+  assert.deepEqual(ids(card._renderSections(t, data)), ['Pending', 'Read', 'Sent']);
+  card._config = { show_words: true, show_read_words: true, max_items: 2 };
+  assert.deepEqual(ids(card._renderSections(t, data)), ['Pending', 'Read']);
+  // Everything done: the section stays with the option, it is left out without it.
+  const done = { ...data, words: [words[0]] };
+  assert.deepEqual(ids(card._renderSections(t, done)), ['Read']);
+  card._config = { show_words: true, show_read_words: false, max_items: 5 };
+  assert.equal(card._renderSections(t, done), '');
+});

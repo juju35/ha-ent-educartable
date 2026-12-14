@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Visa titeln",
   editor_show_refresh: "Visa uppdateringsknappen",
   editor_show_words: "Visa kontaktboken",
+  editor_show_read_words: "Visa även meddelanden som redan lästs eller skickats",
   editor_show_homework: "Visa läxorna",
   editor_show_done: "Visa klara läxor",
   editor_show_news: "Visa nyheterna",

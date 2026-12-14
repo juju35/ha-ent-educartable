@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Mostrar el título",
   editor_show_refresh: "Mostrar el botón Actualizar",
   editor_show_words: "Mostrar el cuaderno de enlace",
+  editor_show_read_words: "Mostrar también los mensajes ya leídos o enviados",
   editor_show_homework: "Mostrar los deberes",
   editor_show_done: "Mostrar los deberes hechos",
   editor_show_news: "Mostrar las noticias",

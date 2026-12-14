@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Prikaži naslov",
   editor_show_refresh: "Prikaži gumb Osveži",
   editor_show_words: "Prikaži beležko",
+  editor_show_read_words: "Prikaži tudi že prebrana ali poslana sporočila",
   editor_show_homework: "Prikaži domače naloge",
   editor_show_done: "Prikaži opravljene naloge",
   editor_show_news: "Prikaži novice",

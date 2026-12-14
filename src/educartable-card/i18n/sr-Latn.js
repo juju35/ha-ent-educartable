@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Prikaži naslov",
   editor_show_refresh: "Prikaži dugme Osveži",
   editor_show_words: "Prikaži đačku knjižicu",
+  editor_show_read_words: "Prikaži i već pročitane ili poslate poruke",
   editor_show_homework: "Prikaži domaće zadatke",
   editor_show_done: "Prikaži urađene zadatke",
   editor_show_news: "Prikaži vesti",

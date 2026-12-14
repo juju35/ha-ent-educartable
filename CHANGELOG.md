@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 - 2026-12-15
+
+### Features
+- Card: new `show_read_words` option (off by default, also in the visual editor) to list the liaison book messages already read, signed or sent by the family after the ones still to deal with, up to `max_items`, as the panel's Liaison book tab does. The section no longer disappears once everything is signed; each row unfolds to its text and attachments like the other sections (#35).
+
 ## 1.4.1 - 2026-12-13
 
 ### Fixes

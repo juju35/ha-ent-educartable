@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Titel tonen",
   editor_show_refresh: "Vernieuwknop tonen",
   editor_show_words: "Heen-en-weerschrift tonen",
+  editor_show_read_words: "Ook al gelezen of verzonden berichten tonen",
   editor_show_homework: "Huiswerk tonen",
   editor_show_done: "Gemaakt huiswerk tonen",
   editor_show_news: "Nieuws tonen",

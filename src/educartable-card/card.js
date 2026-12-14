@@ -360,8 +360,12 @@ export class EducartableCard extends HTMLElement {
     var opts = { isOpen: (key) => !!this._open[key], entryId: data.entryId, canAct: educartableCanAct(this._hass), child: child };
     var html = '';
     if (c.show_words) {
-      // The messages still waiting for something (a signature, a read).
-      var words = limit(data.words.filter((w) => w.achievement && !w.achieved));
+      // The messages still waiting for something (a signature, a read); with show_read_words, the read, signed and
+      // sent ones too, after them, as the panel's Liaison book tab lists them.
+      var pending = (w) => !!w.achievement && !w.achieved;
+      var words = limit(c.show_read_words
+        ? data.words.filter(pending).concat(data.words.filter((w) => !pending(w)))
+        : data.words.filter(pending));
       html += this._section('words', t.section_words, words.shown.map((w) => educartableWordRow(w, t, locale, opts)), t.no_words, more(words.rest));
     }
     if (c.show_homework) {

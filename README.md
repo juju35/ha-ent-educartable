@@ -122,6 +122,7 @@ type: custom:educartable-card
 | `show_title` | `true` | Show the title in the header |
 | `show_refresh` | `true` | Show the refresh button |
 | `show_words` | `true` | Show the liaison book messages to sign (section and count) |
+| `show_read_words` | `false` | Also list the liaison book messages already read, signed or sent by the family, after the ones to deal with (up to `max_items`), so the section stays when everything is signed |
 | `show_homework` | `true` | Show the homework (section and count) |
 | `show_done` | `true` | Show the homework already done (after the rest, struck through) |
 | `show_news` | `true` | Show the news, events and parent meetings (section and count) |

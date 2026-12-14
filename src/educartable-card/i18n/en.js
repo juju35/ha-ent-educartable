@@ -66,6 +66,7 @@ export default {
   editor_show_title: 'Show the title',
   editor_show_refresh: 'Show the refresh button',
   editor_show_words: 'Show the liaison book',
+  editor_show_read_words: 'Also show the messages already read or sent',
   editor_show_homework: 'Show the homework',
   editor_show_done: 'Show done homework',
   editor_show_news: 'Show the news',

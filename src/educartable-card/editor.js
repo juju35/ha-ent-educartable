@@ -11,6 +11,7 @@ export var EDUCARTABLE_EDITOR_KEYS = {
   show_title: 'editor_show_title',
   show_refresh: 'editor_show_refresh',
   show_words: 'editor_show_words',
+  show_read_words: 'editor_show_read_words',
   show_homework: 'editor_show_homework',
   show_done: 'editor_show_done',
   show_news: 'editor_show_news',
@@ -29,7 +30,7 @@ export function educartableEditorSchema(t) {
     {
       type: 'grid',
       name: '',
-      schema: ['show_title', 'show_refresh', 'show_words', 'show_homework', 'show_done', 'show_news', 'show_empty'].map(bool),
+      schema: ['show_title', 'show_refresh', 'show_words', 'show_read_words', 'show_homework', 'show_done', 'show_news', 'show_empty'].map(bool),
     },
     { name: 'max_items', selector: { number: { min: 1, max: 20, mode: 'box' } } },
     {

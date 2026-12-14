@@ -65,6 +65,7 @@ export default {
   editor_show_title: "Zobrazit název",
   editor_show_refresh: "Zobrazit tlačítko Obnovit",
   editor_show_words: "Zobrazit žákovskou knížku",
+  editor_show_read_words: "Zobrazit i již přečtené nebo odeslané zprávy",
   editor_show_homework: "Zobrazit domácí úkoly",
   editor_show_done: "Zobrazit hotové úkoly",
   editor_show_news: "Zobrazit novinky",
