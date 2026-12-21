@@ -40,7 +40,18 @@ Home Assistant integration for **Educartable**, the family portal of EDUMOOV use
 
 ## School closures in France
 
-The banner reads `calendar.vacances_scolaires` and `calendar.france` independently. An available calendar with no event takes precedence over open data. Use dedicated all-day calendars for closures only. School bridges are read from the school calendar.
+While school is closed, the illustrated header of the cards and of the panel goes on holiday: a suitcase and a picture of the season, with the name of the closure in the subtitle. What is still waiting stays in the picture. With `illustration: false`, the name alone is shown.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-christmas.png" alt="Christmas holidays" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-christmas-dark.png" alt="Christmas holidays dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-winter.png" alt="winter holidays" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-winter-dark.png" alt="winter holidays dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-spring.png" alt="spring holidays" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-spring-dark.png" alt="spring holidays dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-summer.png" alt="summer holidays" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-summer-dark.png" alt="summer holidays dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-autumn.png" alt="autumn holidays" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-autumn-dark.png" alt="autumn holidays dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-public-holiday.png" alt="public holiday" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/mini-card-public-holiday-dark.png" alt="public holiday dark" width="260"> |
+
+The header reads `calendar.vacances_scolaires` and `calendar.france` independently. An available calendar with no event takes precedence over open data. Use dedicated all-day calendars for closures only. School bridges are read from the school calendar.
 
 Override the entity IDs with `school_calendar` and `holiday_calendar`. For panels, set the corresponding HA text helpers `input_text.school_calendar` and `input_text.holiday_calendar`. Card configuration takes precedence over helpers.
 

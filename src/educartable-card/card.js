@@ -3,7 +3,7 @@ import { schoolNotice } from "../school.js";
 import { EDUCARTABLE_ACCENT, EDUCARTABLE_ICON } from "./header-icon.js";
 import { EDUCARTABLE_DEFAULTS } from "./i18n-helpers.js";
 import { educartableAccounts, educartableCanAct, educartableChanged, educartableData, educartableErrorText, educartableEsc, educartableFormat, educartableHomeworkRow, educartableHydrate, educartableInDialog, educartableItemStyles, educartableLocale, educartableMarkRead, educartableNewsRow, educartableOpenFile, educartableRefresh, educartableSetDone, educartableSetTimeFormat, educartableSign, educartableSortedHomework, educartableT, educartableTime, educartableWordRow } from "./helpers.js";
-import { EDUCARTABLE_BANNER_STYLES, EDUCARTABLE_SCHOOL_PATH, educartableHeaderState, educartableIsNight, educartableSceneSvg, educartableTextWidth } from "./illustrated-header.js";
+import { EDUCARTABLE_BANNER_STYLES, EDUCARTABLE_SCHOOL_PATH, educartableHeaderState, educartableIsNight, educartableSceneSvg, educartableSubHtml, educartableTextWidth } from "./illustrated-header.js";
 
 export var educartableUid = 0;
 
@@ -86,18 +86,20 @@ export class EducartableCard extends HTMLElement {
     if (this._hass) this._render(true);
   }
 
-  _schoolNotice() {
-    schoolNotice(this);
+  // The school closure changed after the state update that asked for it.
+  _schoolRedraw() {
+    if (this._config) this._render(true);
   }
 
   set hass(hass) {
     var first = !this._hass;
     this._hass = hass;
-    this._schoolNotice();
+    var closure = this._closure;
+    schoolNotice(this);
     var data = educartableData(hass, this._config?.config_entry_id);
     var key = data ? data.states : null;
-    // Only redraw when one of the account's sensors changed.
-    var changed = first || educartableChanged(key, this._lastKey);
+    // Only redraw when one of the account's sensors, or the school closure, changed.
+    var changed = first || closure !== this._closure || educartableChanged(key, this._lastKey);
     if (changed) {
       this._lastKey = key;
       // A new successful update clears the error shown since the one before.
@@ -171,7 +173,6 @@ export class EducartableCard extends HTMLElement {
     if (this._root) return;
     this._root = this.attachShadow({ mode: 'open' });
     this._root.innerHTML = '<style>' + EducartableCard._styles() + '</style><ha-card><div class="header" data-head></div><div class="popup" hidden></div><div class="body"></div></ha-card>';
-    this._schoolNotice();
     var card = this._root.querySelector('ha-card');
     card.addEventListener('click', this._onClick.bind(this));
     card.addEventListener('keydown', (ev) => {
@@ -241,6 +242,8 @@ export class EducartableCard extends HTMLElement {
     if (!chip?.getBoundingClientRect) return;
     t.classList.remove('pill-below', 'pill-dot');
     var sub = t.querySelector('.sub');
+    // The school closure's subtitle keeps its own tooltip.
+    if (sub?.classList.contains('closed')) sub = null;
     sub?.removeAttribute('title');
     if (!chip.querySelector('.status-text')?.getClientRects().length) return;
     var avail = t.getBoundingClientRect().width;
@@ -286,7 +289,7 @@ export class EducartableCard extends HTMLElement {
     }
     var sub = this._error
       ? '<div class="sub error"><span>' + educartableEsc(this._error) + '</span><button class="dismiss" data-action="dismiss" aria-label="' + educartableEsc(t.close) + '" title="' + educartableEsc(t.close) + '"><ha-icon icon="mdi:close"></ha-icon></button></div>'
-      : who ? '<div class="sub">' + educartableEsc(who) + '</div>' : '';
+      : educartableSubHtml(who, this._closure, educartableEsc);
     if (c.illustration === false) {
       header.className = 'header';
       educartableMorph(header,
@@ -301,7 +304,7 @@ export class EducartableCard extends HTMLElement {
     var tools = buttons + this._detailButton(t);
     header.className = 'banner' + (educartableIsNight(this._hass, c) ? ' night' : '');
     educartableMorph(header,
-      educartableSceneSvg(st, header.classList.contains('night'), this._uid, !!tools) + '<div class="eo-ground"></div>' +
+      educartableSceneSvg({ ...st, closure: this._closure?.scene }, header.classList.contains('night'), this._uid, tools.split('<button').length - 1) + '<div class="eo-ground"></div>' +
       '<div class="htext"><div class="logo ' + st.status + '" title="' + educartableEsc(updated || title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + EDUCARTABLE_SCHOOL_PATH + '"/></svg>' +
       '<span class="brand" aria-hidden="true">' + EDUCARTABLE_ICON + '</span></div>' +
       titles(sub) + '</div>' +
@@ -514,6 +517,7 @@ export class EducartableCard extends HTMLElement {
       '.titles.pill-dot .title-row .status { padding: 4px; } .titles.pill-dot .status-text { display: none; }',
       '.name { font-size: 16px; font-weight: 500; line-height: 1.25; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
       '.sub { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.sub.closed { display: flex; } .sub.closed > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sub.closed > .who { flex: 0 9999 auto; margin-right: .3em; }',
       '.sub.error { display: flex; align-items: flex-start; gap: 4px; white-space: normal; color: color-mix(in srgb, var(--error-color, #db4437) 55%, var(--primary-text-color)); }',
       '.dismiss { all: unset; cursor: pointer; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; --mdc-icon-size: 14px; }',
       '.dismiss:hover { background: color-mix(in srgb, var(--error-color, #db4437) 14%, transparent); }',

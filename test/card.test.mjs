@@ -21,7 +21,7 @@ const context = {
   FormData,
 };
 vm.createContext(context);
-vm.runInContext(`${source}\nthis.e = { educartableEsc, educartableLang, educartableLocale, educartableT, educartableData, educartableChanged, educartableDay, educartableDue, educartableSortedHomework, educartableWordRow, educartableHomeworkRow, educartableNewsRow, educartableFiles, educartableCanAct, educartableSign, educartableSetDone, educartableDocumentRow, educartableFileUrl, educartableAnswerSurvey, educartableBook, educartableReply, educartableWrite, educartableSignDocument, educartableActivityRow, educartableLinks, educartableLike, educartableReadNotifications, educartableDeleteComment, educartableUpload, educartableTranslate, educartableTime, educartableSetTimeFormat, educartableHeaderState, EducartableI18n, EducartableCard };`, context);
+vm.runInContext(`${source}\nthis.e = { educartableSceneSvg, educartableSubHtml, educartableEsc, educartableLang, educartableLocale, educartableT, educartableData, educartableChanged, educartableDay, educartableDue, educartableSortedHomework, educartableWordRow, educartableHomeworkRow, educartableNewsRow, educartableFiles, educartableCanAct, educartableSign, educartableSetDone, educartableDocumentRow, educartableFileUrl, educartableAnswerSurvey, educartableBook, educartableReply, educartableWrite, educartableSignDocument, educartableActivityRow, educartableLinks, educartableLike, educartableReadNotifications, educartableDeleteComment, educartableUpload, educartableTranslate, educartableTime, educartableSetTimeFormat, educartableHeaderState, EducartableI18n, EducartableCard };`, context);
 const E = context.e;
 
 const sensor = (id, state, attrs) => ({ entity_id: id, state: String(state), attributes: { config_entry_id: 'abc', ...attrs } });
@@ -554,4 +554,17 @@ test('show_read_words lists the read, signed and sent liaison book messages afte
   assert.deepEqual(ids(card._renderSections(t, done)), ['Read']);
   card._config = { show_words: true, show_read_words: false, max_items: 5 };
   assert.equal(card._renderSections(t, done), '');
+});
+
+test('a school closure changes the picture and joins the subtitle, what is waiting stays', () => {
+  const calm = E.educartableSceneSvg({ kind: 'done', unread: 0, closure: 'christmas' }, false, 1, 0);
+  assert.match(calm, /var\(--cl-snow/);
+  assert.doesNotMatch(calm, /1bag/, 'no schoolbag');
+  const waiting = E.educartableSceneSvg({ kind: 'msg', unread: 3, closure: 'christmas' }, false, 1, 2);
+  assert.match(waiting, /class="eo-bob"[\s\S]*>3<\/text>/);
+  assert.match(E.educartableSceneSvg({ kind: 'done', unread: 0 }, false, 1, 0), /1bag/);
+  const closure = { text: 'Vacances <Noël>', full: 'Jour férié · Noël · Vacances <Noël>' };
+  assert.equal(E.educartableSubHtml('Alex', closure, E.educartableEsc),
+    '<div class="sub closed" title="Alex · Jour férié · Noël · Vacances &lt;Noël&gt;"><span class="who">Alex ·</span><span> Vacances &lt;Noël&gt;</span></div>');
+  assert.equal(E.educartableSubHtml('Alex', null, E.educartableEsc), '<div class="sub">Alex</div>');
 });
