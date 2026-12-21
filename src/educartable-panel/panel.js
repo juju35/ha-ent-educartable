@@ -74,9 +74,49 @@ export class EducartablePanel extends HTMLElement {
     if (this._root) this._render();
   }
 
+  _schoolNotice() {
+    const root = this.shadowRoot || this._root;
+    const target = root?.querySelector?.(".content");
+    if (!target?.prepend) return;
+    const states = this._hass?.states || {};
+    const school = states["calendar.vacances_scolaires"];
+    const holiday = states["calendar.france"];
+    const bridge = states["calendar.ponts_scolaires"];
+    const active = school?.state === "on";
+    const title = active ? school.attributes?.message || "Vacances scolaires" : "";
+    const labels = [];
+    if (holiday?.state === "on") {
+      const name = holiday.attributes?.message;
+      labels.push(name ? "Jour férié · " + name : "Jour férié");
+    }
+    // Official metropolitan school closure, even without a separate bridge calendar.
+    const config = this._hass?.config;
+    const ascension = (school || holiday || config?.country === "FR") &&
+      new Date().toLocaleDateString("sv-SE", { timeZone: config?.time_zone || "Europe/Paris" }) === "2027-05-07";
+    if (/^pont\b/i.test(title)) labels.push(title);
+    else if (bridge?.state === "on" || ascension) {
+      labels.push(ascension ? "Pont de l’Ascension" : "Pont scolaire");
+    } else if (active) labels.push(/vacances/i.test(title) ? title : "Vacances scolaires · " + title);
+    let notice = root.querySelector("[data-school-notice]");
+    if (!labels.length) {
+      notice?.remove();
+      return;
+    }
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.setAttribute("data-school-notice", "");
+      notice.setAttribute("role", "status");
+      notice.style.cssText = "grid-column:1/-1;flex:none;padding:9px 14px;text-align:center;font-weight:600;background:var(--secondary-background-color,#eef4fb);color:var(--primary-text-color,#193958)";
+      target.before(notice);
+    }
+    const text = labels.join(" · ");
+    if (notice.textContent !== text) notice.textContent = text;
+  }
+
   set hass(hass) {
     haPanelContrast(this, hass);
     this._hass = hass;
+    this._schoolNotice();
     if (!window.Educartable) {
       this._loadShared();
       return;
@@ -161,6 +201,7 @@ export class EducartablePanel extends HTMLElement {
       '<style>' + (E.banner ? E.banner.styles : '') + EducartablePanel._styles(E.accent) + E.itemStyles(E.accent) + '</style>' +
       '<div class="banner"><div class="scene"></div><div class="eo-ground"></div><div class="htext"><ha-menu-button></ha-menu-button><div class="hinfo"></div></div>' +
       '<div class="hbtns"></div></div><div class="tabbar"><div class="tabs" role="tablist"></div><div class="tb-side"></div></div><div class="content"></div>';
+    this._schoolNotice();
     this._root.addEventListener('click', this._onClick.bind(this));
     this._root.addEventListener('change', this._onChange.bind(this));
     // What is typed is kept as it is typed: a redraw (a sensor update) draws it back.
