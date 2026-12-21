@@ -3,6 +3,7 @@
 // the envelope of the liaison book with the number of messages to sign, a sheet with a writing pen (homework), or
 // a ticked sheet when everything is done. The header icon (mdi:school) takes the status colour.
 import { EDUCARTABLE_ACCENT } from "./header-icon.js";
+import { closureSceneSvg } from "./closure-scene.js";
 
 export var EDUCARTABLE_SCHOOL_PATH = 'M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z';
 
@@ -34,7 +35,8 @@ export function educartableHeaderState(data, config) {
 }
 
 // The scene, 200 × 80, drawn from its bottom right corner. `low` drops the floating sheet or envelope under the
-// header buttons at the top right.
+// header buttons at the top right (their number). While school is closed (`st.closure`), the picture is the season's
+// (closureSceneSvg); what is waiting stays over the books.
 export function educartableSceneSvg(st, night, uid, low) {
   var g = 'eo' + uid;
   var shelf = night ? '#3c4558' : '#c9b79c';
@@ -57,18 +59,32 @@ export function educartableSceneSvg(st, night, uid, low) {
     floating = '<g transform="translate(170 ' + (22 + up) + ')"' + (st.kind === 'off' ? ' opacity=".55"' : '') + '><rect x="-12" y="-10" width="24" height="20" rx="2" fill="' + paper + '" stroke="' + edge + '"/>' +
       '<path d="M-8 -4 h16 M-8 1 h12 M-8 6 h14" stroke="' + line + '"/>' + mark + '</g>';
   }
-  return '<svg class="eo-scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">' +
+  var open = '<svg class="eo-scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">';
+  var plank = '<rect x="96" y="62" width="104" height="3" fill="' + shelf + '"/>';
+  var books = '<g transform="translate(160 62)"><rect x="-16" y="-4" width="32" height="4" fill="#2f80ed"/><rect x="-14" y="-8" width="28" height="4" fill="#f5b400"/><rect x="-15" y="-12" width="30" height="4" fill="#43a047"/></g>';
+  if (st.closure) {
+    var waiting = st.kind === 'msg' || st.kind === 'hw';
+    return open + plank + closureSceneSvg(st.closure, waiting, low > 1 ? 0.74 : low ? 0.84 : 1) + (waiting ? books + floating : '') + '</svg>';
+  }
+  return open +
     '<defs><linearGradient id="' + g + 'bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef5a5e"/><stop offset="1" stop-color="#d93c40"/></linearGradient></defs>' +
-    '<rect x="96" y="62" width="104" height="3" fill="' + shelf + '"/>' +
+    plank +
     '<g transform="translate(120 62)"><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#' + g + 'bag)"/><rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/>' +
     '<path d="M-8 -30 q0 -8 8 -8 q8 0 8 8" stroke="#c43a3a" stroke-width="2.4" fill="none"/></g>' +
-    '<g transform="translate(160 62)"><rect x="-16" y="-4" width="32" height="4" fill="#2f80ed"/><rect x="-14" y="-8" width="28" height="4" fill="#f5b400"/><rect x="-15" y="-12" width="30" height="4" fill="#43a047"/></g>' +
+    books +
     floating + '</svg>';
 }
 
+// The subtitle: the children, then the school closure, which stays whole while the names are cut first.
+export function educartableSubHtml(who, closure, esc) {
+  if (!closure) return who ? '<div class="sub">' + esc(who) + '</div>' : '';
+  return '<div class="sub closed" title="' + esc([who, closure.full].filter(Boolean).join(' · ')) + '">' + (who ? '<span class="who">' + esc(who) + ' ·</span>' : '') +
+    '<span>' + (who ? ' ' : '') + esc(closure.text) + '</span></div>';
+}
+
 export var EDUCARTABLE_BANNER_STYLES = [
-  '.banner { position: relative; height: 90px; overflow: hidden; margin-bottom: 10px; --eo-g: 10px; --eo-scene-w: min(200px, 56%); background: #fdf3e7; --eo-text: #0d2a45; --eo-muted: #3b5b78; }',
-  '.banner.night { background: #2a2a36; --eo-text: #fff; --eo-muted: rgba(255,255,255,.78); }',
+  '.banner { position: relative; height: 90px; overflow: hidden; margin-bottom: 10px; --eo-g: 10px; --eo-scene-w: min(200px, 56%); background: #fdf3e7; --eo-text: #0d2a45; --eo-muted: #3b5b78; --cl-snow: #a9c3da; --cl-edge: #c9d6e2; }',
+  '.banner.night { background: #2a2a36; --eo-text: #fff; --eo-muted: rgba(255,255,255,.78); --cl-snow: #fff; --cl-edge: #e9edf3; }',
   '.eo-scene { position: absolute; right: 0; bottom: var(--eo-g); height: calc(100% - var(--eo-g)); width: var(--eo-scene-w); }',
   '.eo-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--eo-g); background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }',
   '.night .eo-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5a4634; }',
@@ -105,4 +121,4 @@ export var EDUCARTABLE_BANNER_STYLES = [
 ].join('\n');
 
 // The panel draws the same illustrated header as the card.
-window.Educartable.banner = { scene: educartableSceneSvg, state: educartableHeaderState, isNight: educartableIsNight, styles: EDUCARTABLE_BANNER_STYLES, schoolPath: EDUCARTABLE_SCHOOL_PATH };
+window.Educartable.banner = { scene: educartableSceneSvg, state: educartableHeaderState, isNight: educartableIsNight, styles: EDUCARTABLE_BANNER_STYLES, schoolPath: EDUCARTABLE_SCHOOL_PATH, sub: educartableSubHtml };

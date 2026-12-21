@@ -6,6 +6,7 @@ import "./header-icon.js";
 import "./i18n/strings.js";
 import "./i18n-helpers.js";
 import "./helpers.js";
+import "./closure-scene.js";
 import "./illustrated-header.js";
 import "./card.js";
 import "./mini-card.js";

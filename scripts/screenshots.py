@@ -580,6 +580,34 @@ STATES_BARE = {
     },
 }
 
+
+def closed(message, *, public=False):
+    """The states during a school closure, read from the calendars, with nothing left to do."""
+    states = json.loads(json.dumps(STATES))
+    for state in states.values():
+        attributes = state["attributes"]
+        for key in ("words", "homework", "messages"):
+            if key in attributes:
+                attributes[key] = []
+    for entity, on in (("calendar.vacances_scolaires", not public), ("calendar.france", public)):
+        states[entity] = {
+            "entity_id": entity,
+            "state": "on" if on else "off",
+            "attributes": {"message": message} if on else {},
+        }
+    return states
+
+
+# The mini card's header during each school closure: one picture per season, bunting on a public holiday.
+CLOSURES = {
+    "mini-card-christmas": closed("Christmas holidays"),
+    "mini-card-winter": closed("Winter holidays"),
+    "mini-card-spring": closed("Spring holidays"),
+    "mini-card-summer": closed("Summer holidays"),
+    "mini-card-autumn": closed("Autumn holidays"),
+    "mini-card-public-holiday": closed("Armistice Day", public=True),
+}
+
 SHOTS = [
     {"file": "card", "theme": "light", "config": {}},
     {"file": "card-dark", "theme": "dark", "config": {}},
@@ -629,6 +657,18 @@ SHOTS = [
     # The sidebar entry with its badge: 1 message to sign + 3 homework + 1 school report = 5, like the mock sensors.
     {"file": "sidebar", "theme": "light", "sidebar": True, "count": 5, "width": 256},
     {"file": "sidebar-dark", "theme": "dark", "sidebar": True, "count": 5, "width": 256},
+    *(
+        {
+            "file": f"{file}{suffix}",
+            "theme": theme,
+            "element": "educartable-mini-card",
+            "width": 300,
+            "config": {},
+            "states": states,
+        }
+        for file, states in CLOSURES.items()
+        for theme, suffix in (("light", ""), ("dark", "-dark"))
+    ),
 ]
 
 
