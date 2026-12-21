@@ -1,6 +1,6 @@
 // One resolver for cards and panels: sets view._closure, which their illustrated header draws, and calls
 // view._schoolRedraw() when an answer that came later changes it. Keep the two sources independent: "off" is authoritative.
-export function schoolNotice(view, family = false, now = new Date()) {
+export function schoolNotice(view, now = new Date()) {
   const hass = view._hass;
   if (!hass?.states) return;
   const states = hass.states;
@@ -21,7 +21,6 @@ export function schoolNotice(view, family = false, now = new Date()) {
   const formatter = schoolNotice.formatter ??= new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris" });
   const day = (value) => formatter.format(new Date(value));
   const today = day(now);
-  const tomorrow = new Date(Date.parse(today + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
   const language = hass.language === "sr-Latn" ? hass.language : (hass.language || "fr").split("-")[0];
   const fr = language === "fr";
   const key = JSON.stringify([today, schoolId, holidayId, school?.state, holiday?.state, school?.attributes?.message,
@@ -95,57 +94,34 @@ export function schoolNotice(view, family = false, now = new Date()) {
     return [words[2], name].filter(Boolean).join(" · ");
   };
   const closure = (name, isSchool) => ({ name: name || "", text: label(name, isSchool) });
-  async function fallback(date, isSchool) {
+  async function fallback(isSchool) {
     if (!useApi || typeof fetch !== "function") return null;
-    const year = Number(date.slice(0, 4));
+    const year = Number(today.slice(0, 4));
     if (!isSchool) {
       if (!/^[a-z-]+$/.test(zone)) return null;
       const holidays = await official("https://calendrier.api.gouv.fr/jours-feries/" + zone + "/" + year + ".json");
       if (!holidays) result.expires = Date.now() + 300000;
-      return holidays?.[date] ? closure(holidays[date], false) : null;
+      return holidays?.[today] ? closure(holidays[today], false) : null;
     }
     if (!/^[\p{L} -]+$/u.test(academy) || /^(unknown|unavailable)$/.test(academy)) return null;
-    const start = date.slice(5, 7) < "09" ? year - 1 : year;
+    const start = today.slice(5, 7) < "09" ? year - 1 : year;
     const where = `location='${academy}' AND (annee_scolaire='${start}-${start + 1}' OR annee_scolaire='${start - 1}-${start}')`;
     const data = await official("https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?limit=100&where=" + encodeURIComponent(where));
     if (!data) result.expires = Date.now() + 300000;
     const event = data?.results?.find((row) => row.start_date && row.end_date && row.population !== "Enseignants" && /^(vacances|pont)\b/i.test(row.description)
-      && day(row.start_date) <= date && date <= day(row.end_date));
+      && day(row.start_date) <= today && today <= day(row.end_date));
     return event ? closure(event.description, true) : null;
   }
   function current(entity, isSchool) {
-    if (!active(entity)) return fallback(today, isSchool);
+    if (!active(entity)) return fallback(isSchool);
     return entity.state === "on" ? closure(entity.attributes?.message, isSchool) : null;
-  }
-  async function next(entity, calendar, isSchool) {
-    if (active(entity) && entity.state === "on" && entity.attributes?.end_time?.slice(0, 10) > tomorrow) return true;
-    if (active(entity) && hass.callApi) {
-      try {
-        const events = await hass.callApi("GET", "calendars/" + calendar + "?start=" + today + "T12:00:00Z&end=" + tomorrow + "T22:00:00Z");
-        return events.some((event) => {
-          const start = event.start?.date || day(event.start?.dateTime);
-          const end = event.end?.date || day(Date.parse(event.end?.dateTime) - 1);
-          return start <= tomorrow && (event.end?.date ? tomorrow < end : tomorrow <= end);
-        });
-      } catch {
-        // Only this calendar failed. Keep the other source authoritative.
-      }
-    }
-    return Boolean(await fallback(tomorrow, isSchool));
   }
   const values = [current(holiday, false), current(school, true)];
   // While open data is being read, what is shown stays (no flicker each time an answer expires).
   const pending = values.some((value) => value instanceof Promise);
   if (!pending) show(...values);
   else if (!view._closure) show(...values.map((value) => (value instanceof Promise ? null : value)));
-  const tasks = family ? [...values, next(school, schoolId, true), next(holiday, holidayId, false)] : values;
-  result.ready = Promise.all(tasks).then(([publicDay, schoolDay, nextSchool, nextHoliday]) => {
-    if (view._schoolResult !== result) return;
-    if (show(publicDay, schoolDay)) view._schoolRedraw?.();
-    const closed = Boolean(nextSchool || nextHoliday);
-    if (family && closed !== Boolean(view._schoolClosedTomorrow)) {
-      view._schoolClosedTomorrow = closed;
-      view._render();
-    }
+  result.ready = Promise.all(values).then(([publicDay, schoolDay]) => {
+    if (view._schoolResult === result && show(publicDay, schoolDay)) view._schoolRedraw?.();
   }).catch(() => { result.expires = Date.now() + 300000; });
 }

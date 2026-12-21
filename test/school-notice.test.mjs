@@ -21,9 +21,9 @@ function fixture() {
   const resolve = runInNewContext(source.replace("export function", "function") + "\nschoolNotice", { fetch: (url) => fetch(url), AbortSignal, Date: Clock });
   const states = { "calendar.france": { state: "off" }, "calendar.school": { state: "off" } };
   const view = { _config: { school_calendar: "calendar.school", school_academy: "Rennes" },
-    _hass: { states }, _render() {}, _schoolRedraw() { redraws++; } };
-  const run = async (date, family = false) => {
-    resolve(view, family, new Date(date + "T12:00Z"));
+    _hass: { states }, _schoolRedraw() { redraws++; } };
+  const run = async (date) => {
+    resolve(view, new Date(date + "T12:00Z"));
     await view._schoolResult.ready;
     return view._closure?.full;
   };
@@ -46,24 +46,12 @@ test("independent cached fallbacks, inclusive local dates and reopening", async 
   const { states, calls, run, view, redraws } = fixture();
   delete states["calendar.school"];
   states["calendar.france"].state = "unavailable";
-  assert.equal(await run("2027-05-06", true), "Jour férié · Ascension");
-  assert.equal(view._schoolClosedTomorrow, true);
+  assert.equal(await run("2027-05-06"), "Jour férié · Ascension");
   assert.equal(await run("2027-05-07"), "Pont de l'Ascension");
   assert.equal(view._closure.scene, "flags");
   assert.equal(redraws(), 2, "an answer that comes later redraws the header");
   assert.equal(await run("2027-05-08"), undefined);
   assert.equal(calls.length, 2);
-});
-
-test("HA all-day event ends exclusively and overrides tomorrow's timetable", async () => {
-  const { view, run, calls } = fixture();
-  view._hass.callApi = async (_, url) => url.includes("calendar.school") ?
-    [{ start: { date: "2027-05-07" }, end: { date: "2027-05-08" } }] : [];
-  await run("2027-05-06", true);
-  assert.equal(view._schoolClosedTomorrow, true);
-  await run("2027-05-07", true);
-  assert.equal(view._schoolClosedTomorrow, false);
-  assert.equal(calls.length, 0);
 });
 
 test("the picture follows the name of the closure, else the month of the break", async () => {
