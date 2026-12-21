@@ -108,7 +108,10 @@ jobs:
 
       # 0.13.336 pins homeassistant==2026.6.0, the minimum in hacs.json.
       - name: Install dependencies
-        run: pip install pytest-homeassistant-custom-component==0.13.336
+        run: |
+          HA=$(python -c 'import json; print(json.load(open("hacs.json"))["homeassistant"])')
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/home-assistant/core/$HA/homeassistant/package_constraints.txt" -o "$RUNNER_TEMP/ha-constraints.txt"
+          python -m pip install pytest-homeassistant-custom-component==0.13.336 "homeassistant==$HA" -c "$RUNNER_TEMP/ha-constraints.txt"
 
       # The frontend files are assembled from their ES modules in src/ (build output, not committed).
       - name: Build the frontend
