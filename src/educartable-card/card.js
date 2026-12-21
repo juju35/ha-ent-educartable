@@ -1,3 +1,4 @@
+import { schoolNotice } from "../school.js";
 // ── educartable-card ──────────────────────────────────────────────────────────────
 import { EDUCARTABLE_ACCENT, EDUCARTABLE_ICON } from "./header-icon.js";
 import { EDUCARTABLE_DEFAULTS } from "./i18n-helpers.js";
@@ -85,9 +86,14 @@ export class EducartableCard extends HTMLElement {
     if (this._hass) this._render(true);
   }
 
+  _schoolNotice() {
+    schoolNotice(this);
+  }
+
   set hass(hass) {
     var first = !this._hass;
     this._hass = hass;
+    this._schoolNotice();
     var data = educartableData(hass, this._config?.config_entry_id);
     var key = data ? data.states : null;
     // Only redraw when one of the account's sensors changed.
@@ -165,6 +171,7 @@ export class EducartableCard extends HTMLElement {
     if (this._root) return;
     this._root = this.attachShadow({ mode: 'open' });
     this._root.innerHTML = '<style>' + EducartableCard._styles() + '</style><ha-card><div class="header" data-head></div><div class="popup" hidden></div><div class="body"></div></ha-card>';
+    this._schoolNotice();
     var card = this._root.querySelector('ha-card');
     card.addEventListener('click', this._onClick.bind(this));
     card.addEventListener('keydown', (ev) => {
