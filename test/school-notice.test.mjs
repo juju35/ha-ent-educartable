@@ -7,12 +7,18 @@ const source = readFileSync(new URL("../src/school.js", import.meta.url), "utf8"
 function fixture() {
   const calls = [];
   let redraws = 0;
+  let offline = false;
+  let late = 0;
+  class Clock extends Date {
+    static now() { return Date.now() + late; }
+  }
   const fetch = async (url) => {
     calls.push(url);
+    if (offline) throw new Error("offline");
     const results = [{ description: "Pont de l'Ascension", population: "-", start_date: "2027-05-06T22:00:00Z", end_date: "2027-05-06T22:00:00Z" }];
     return { ok: true, json: () => url.includes("education") ? { results } : { "2027-05-06": "Ascension" } };
   };
-  const resolve = runInNewContext(source.replace("export function", "function") + "\nschoolNotice", { fetch, AbortSignal });
+  const resolve = runInNewContext(source.replace("export function", "function") + "\nschoolNotice", { fetch: (url) => fetch(url), AbortSignal, Date: Clock });
   const states = { "calendar.france": { state: "off" }, "calendar.school": { state: "off" } };
   const view = { _config: { school_calendar: "calendar.school", school_academy: "Rennes" },
     _hass: { states }, _render() {}, _schoolRedraw() { redraws++; } };
@@ -21,7 +27,7 @@ function fixture() {
     await view._schoolResult.ready;
     return view._closure?.full;
   };
-  return { view, states, calls, run, redraws: () => redraws };
+  return { view, states, calls, run, redraws: () => redraws, dayLaterOffline() { offline = true; late += 86400001; } };
 }
 
 test("active and inactive HA calendars override the API, including when both overlap", async () => {
@@ -76,4 +82,13 @@ test("the picture follows the name of the closure, else the month of the break",
   states["calendar.france"] = { state: "on", attributes: { message: "Armistice" } };
   assert.equal(await run("2026-11-11"), "Jour férié · Armistice");
   assert.equal(view._closure.scene, "flags");
+});
+
+test("open data unreachable once its answer expired: the last answer still holds", async () => {
+  const { states, calls, run, dayLaterOffline } = fixture();
+  delete states["calendar.school"];
+  assert.equal(await run("2027-05-07"), "Pont de l'Ascension");
+  dayLaterOffline();
+  assert.equal(await run("2027-05-07"), "Pont de l'Ascension");
+  assert.equal(calls.length, 2, "asked again");
 });

@@ -50,7 +50,6 @@ export function schoolNotice(view, family = false, now = new Date()) {
   view._schoolResult = result;
   const cache = schoolNotice.cache ??= new Map();
   function official(url) {
-    for (const [address, item] of cache) if (item.expires <= Date.now()) cache.delete(address);
     const hit = cache.get(url);
     if (hit?.expires > Date.now()) return hit.request;
     const entry = { expires: Date.now() + 86400000 };
@@ -59,8 +58,9 @@ export function schoolNotice(view, family = false, now = new Date()) {
         if (!response.ok) throw new Error("Calendar unavailable");
         return response.json();
       }).catch(() => {
+        // Unreachable: the last answer still holds, asked again in 5 minutes.
         entry.expires = Date.now() + 300000;
-        return null;
+        return hit ? hit.request : null;
       });
     cache.set(url, entry);
     return entry.request;
