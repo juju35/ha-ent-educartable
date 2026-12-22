@@ -45,7 +45,9 @@ const hdHomework = (k, d) => {
   const hole = night ? "#4a3a30" : "#f3e3cf";
   const art = R(0, 0, 105, 63, sky) + C(86, 13, 8, "#ffc531") + F("M0 42q26 -12 52 -4t53 -3v28H0Z", "#7ccb66") + G(34, 58, 1, `<ellipse cx="0" cy="-15" rx="16" ry="12" fill="#fff"/>${[-11, -3, 6, 12].map((q) => C(q, -22, 6, "#fff")).join("")}${C(17, -20, 6.5, "#3a3240")}${C(19, -21, 1.2, "#fff")}${L("M-8 -5v7M8 -5v7", "#3a3240", 3)}`) + G(82, 58, 1, L("M0 0v-15", "#3f9a4a", 2) + [0, 72, 144, 216, 288].map((a) => C(Math.cos((a * Math.PI) / 180) * 5, -19 + Math.sin((a * Math.PI) / 180) * 5, 4, "#ff6f7f")).join("") + C(0, -19, 3.4, "#ffc531"));
   s.push(R(x - 5, y - 4, 115, 72, p.wood, 4), R(x - 1, y, 107, 64, hole, 1), `<svg x="${x}" y="${y}" width="105" height="63" viewBox="0 0 105 63">${art}</svg>`);
-  [[2, 1], [4, 0], [0, 2], [3, 2], [1, 0]].slice(0, d.todo.length).forEach(([i, j]) => s.push(R(x + i * z, y + j * z, z, z, hole)));
+  [[2, 1], [4, 0], [0, 2], [3, 2], [1, 0]].slice(0, d.todo.length).forEach(([i, j]) => {
+    s.push(R(x + i * z, y + j * z, z, z, hole));
+  });
   s.push(L([1, 2, 3, 4].map((i) => `M${x + i * z} ${y}v6q-5 4.5 0 9v12q5 4.5 0 9v12q-5 4.5 0 9v6`).join("") + [1, 2].map((j) => `M${x} ${y + j * z}h7q3.5 -5 7 0h14q3.5 5 7 0h14q3.5 -5 7 0h14q3.5 5 7 0h14q3.5 -5 7 0h7`).join(""), "#33445c", 0.9, 'opacity=".55"'));
   if (d.todo.length) s.push(A("float", `<g transform="rotate(-14 262 58)"><svg x="248" y="46" width="24" height="24" viewBox="42 21 21 21">${art}</svg>${R(248, 46, 24, 24, "none", 2, 'stroke="#33445c"')}${C(260, 45, 4.4, sky, 'stroke="#33445c" stroke-width=".8"')}</g>`));
   else s.push(mark(238, 14, "ok", "", 9));
@@ -168,7 +170,9 @@ const hdSettings = (k, d) => {
   s.push(gear(40, 38, 54, HD_TOYS[0]), gear(84, 22, 36, HD_TOYS[2]), gear(83, 55, 34, HD_TOYS[1]));
   s.push(R(112, 14, 62, 48, HD_TOYS[3], 5), R(118, 20, 50, 36, "#fff", 3, 'opacity=".25"'), R(122, 33, 40, 7, p.metal, 3), R(146, 28, 6, 17, p.metal2, 2), C(134, 36.5, 5, "#ff9a4a"));
   s.push(R(186, 12, 40, 52, "#fff", 5, `opacity="${night ? 0.9 : 1}"`), R(194, 20, 24, 36, HD_TOYS[4], 6), R(197, 23, 18, 16, "#fff", 4), C(206, 50, 2, "#fff"), R(236, 12, 104, 52, "#fff", 6, `opacity="${night ? 0.9 : 1}"`));
-  ["circle", "squareRounded", "triangle", "star", "heart", "hexagon"].forEach((m, i) => s.push(I(m, 254 + (i % 3) * 34, 26 + Math.floor(i / 3) * 24, 23, HD_TOYS[[0, 2, 1, 5, 4, 3][i]])));
+  ["circle", "squareRounded", "triangle", "star", "heart", "hexagon"].forEach((m, i) => {
+    s.push(I(m, 254 + (i % 3) * 34, 26 + Math.floor(i / 3) * 24, 23, HD_TOYS[[0, 2, 1, 5, 4, 3][i]]));
+  });
   // The tabs shown
   s.push(card(374, 5, 178, 69, 9));
   d.tabs.slice(0, 6).forEach(({ icon, label, color, on }, i) => {
