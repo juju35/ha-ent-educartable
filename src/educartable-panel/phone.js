@@ -41,12 +41,18 @@ export const EDUCARTABLE_PHONE_CSS = `
 .banner { height: calc(90px + var(--ph-t,0px)); }
 .banner .htext { top: var(--ph-t,0px); left: calc(8px + var(--ph-l,0px)); }
 .banner .hbtns { top: calc(var(--ph-t,0px) + 23px); right: calc(12px + var(--ph-r,0px)); }
-.banner .eo-scene { height: 80px; }
-@media (max-width: 600px) { .banner .htext { right: calc(var(--eo-btns) + 12px + var(--ph-r,0px)); container: eo-head / inline-size; } }
+@media (max-width: 600px) { .banner .htext { container: eo-head / inline-size; } }
 /* A status capsule takes the side: the name keeps the place of the round picture */
-@container eo-head (max-width: 230px) { .hinfo .logo { display: none; } }
+@container eo-head (max-width: 150px) { .hinfo .logo { display: none; } }
 :host([ph-tall]) .banner { height: calc(118px + var(--ph-t,0px)); }
-:host([ph-tall]) .banner .htext { bottom: 48px; }
-:host([ph-tall]) .banner .hbtns { top: calc(var(--ph-t,0px) + 18px); }
-:host([ph-tall]) .banner .eo-scene { display: block; right: 0; width: 167px; height: 58px; --sf2: 0px; }
+:host([ph-tall]) .banner .htext { bottom: 60px; right: calc(var(--eo-btns) + 8px + var(--ph-r,0px)); }
+:host([ph-tall]) .banner .hbtns { top: calc(var(--ph-t,0px) + 12px); }
+/* The whole scene under the title and the buttons. */
+:host([ph-tall]) .hd-win { display: block; right: calc(8px + var(--ph-r,0px)); left: calc(8px + var(--ph-l,0px)); width: auto; height: 54px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+:host([ph-tall]) .hd-scene { left: 0; width: 100%; height: 100%; }
+:host([ph-tall]) .banner[data-tab] .title-row { flex-direction: row; align-items: center; gap: 8px; }
+:host([ph-tall]) .banner[data-tab]:not([data-tab="home"]) .status { display: inline-flex; }
+:host([ph-tall]) .banner[data-tab] .sub { display: block; }
+:host([ph-tall]) .banner[data-tab] .sub.closed { display: flex; }
+:host([ph-tall]) .banner[data-tab] .name { display: block; white-space: nowrap; }
 `;

@@ -5,4 +5,8 @@ import "./tabs.js";
 import "./fold-css.js";
 import "./fold.js";
 import "./phone.js";
+import "./header-icons.js";
+import "./header-kit.js";
+import "./header-scenes.js";
+import "./header.js";
 import "./panel.js";

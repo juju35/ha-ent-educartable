@@ -2,6 +2,7 @@ import { schoolNotice } from "../school.js";
 // ── End of the folded top bar ──
 import { EDUCARTABLE_PANEL_TABS, EDUCARTABLE_TAB_KEYS } from "./tabs.js";
 import { educartablePanelFold } from "./fold.js";
+import { HD_STYLE, hdHeader } from "./header.js";
 import { EDUCARTABLE_PHONE_CSS, educartablePanelPhoneWatch } from "./phone.js";
 
 // Contrast (ha-* charter: soft-shadowed cards): the cards stand out from the page and their rows from the cards, in a
@@ -170,10 +171,10 @@ export class EducartablePanel extends HTMLElement {
     if (this._root) return;
     this._root = this.attachShadow({ mode: 'open' });
     var E = window.Educartable;
-    // The illustrated header of the card (school corner, ground bar, status in the icon's colour), across the page.
+    // The illustrated header across the page: the picture of the tab (see header.js) under its title and the buttons.
     this._root.innerHTML =
-      '<style>' + (E.banner ? E.banner.styles : '') + EducartablePanel._styles(E.accent) + E.itemStyles(E.accent) + EDUCARTABLE_PHONE_CSS + '</style>' +
-      '<div class="banner"><div class="scene"></div><div class="eo-ground"></div><div class="htext"><ha-menu-button></ha-menu-button><div class="hinfo"></div></div>' +
+      '<style>' + (E.banner ? E.banner.styles : '') + EducartablePanel._styles(E.accent) + E.itemStyles(E.accent) + HD_STYLE + EDUCARTABLE_PHONE_CSS + '</style>' +
+      '<div class="banner"><div class="hd-pic" aria-hidden="true"></div><div class="htext"><ha-menu-button></ha-menu-button><div class="hinfo"></div></div>' +
       '<div class="hbtns"></div></div><div class="tabbar"><div class="tabs" role="tablist"></div><div class="tb-side"></div></div><div class="content"></div>';
     this._root.addEventListener('click', this._onClick.bind(this));
     this._root.addEventListener('change', this._onChange.bind(this));
@@ -270,6 +271,7 @@ export class EducartablePanel extends HTMLElement {
     if (bare && menu.parentElement !== tabbar) tabbar.prepend(menu);
     else if (!bare && menu.parentElement === tabbar) this._root.querySelector('.htext').prepend(menu);
     this._shown = shown;
+    if (shown.indexOf(this._tab) === -1) this._tab = 'home';
     this._renderHeader(t, data, shown);
     var hbtns = this._root.querySelector('.hbtns');
     this._root.querySelector('.tb-side').innerHTML = (bare ? hbtns.innerHTML : '') + (ids.length > 1
@@ -282,7 +284,6 @@ export class EducartablePanel extends HTMLElement {
       : '');
     if (bare) hbtns.innerHTML = '';
     this._shownTabs = shown;
-    if (shown.indexOf(this._tab) === -1) this._tab = 'home';
     this._root.querySelector('.tabs').innerHTML = shown.map((tab) => {
       var count = data ? this._count(tab, data) : 0;
       var on = tab === this._tab;
@@ -339,8 +340,8 @@ export class EducartablePanel extends HTMLElement {
     return rows.length ? rows.join('') : '<div class="empty">' + window.Educartable.esc(empty) + '</div>';
   }
 
-  // The card's illustrated header: the school corner and its ground bar, the school icon in the status colour with
-  // the Educartable book as badge, the title with its status pill, the children's names, and round glass buttons.
+  // The illustrated header: the picture of the tab, its icon in the status colour with the brand as badge, its title with
+  // its status pill, a line under it (the children's names on Home) and round glass buttons.
   _renderHeader(t, data, shown) {
     var E = window.Educartable;
     var B = E.banner;
@@ -349,20 +350,33 @@ export class EducartablePanel extends HTMLElement {
     banner.classList.toggle('night', night);
     var on = (tab) => shown.indexOf(tab) !== -1;
     var st = B ? B.state(data, { show_homework: on('homework'), show_words: on('words') }) : { status: 'idle', kind: 'done', unread: 0 };
-    banner.querySelector('.scene').innerHTML = B ? B.scene({ ...st, closure: this._closure?.scene }, night) : '';
-    var title = t.default_title;
+    var tab = EDUCARTABLE_TAB_KEYS[this._tab] ? this._tab : 'home';
+    var home = tab === 'home';
+    var head = hdHeader(E, t, data, tab, night, { shown: shown, closure: this._closure, locale: E.locale(this._hass) });
+    banner.dataset.tab = tab;
+    for (const [name, value] of Object.entries(head.colors)) banner.style.setProperty(name, value);
+    // Drawn again only when it changes, so that its animations go on
+    if (this._picture !== head.picture) {
+      this._picture = head.picture;
+      banner.querySelector('.hd-pic').innerHTML = head.picture;
+    }
+    var title = home ? t.default_title : t[EDUCARTABLE_TAB_KEYS[tab]];
     var updated = data?.updated ? E.format(t.last_update, { time: this._time(data.updated) }) : '';
     var who = data ? data.children.map((ch) => ch.first_name).filter(Boolean).join(' · ') : '';
     var pill = '';
+    var tone = st.status;
     if (data) {
+      // Home (and Settings): how fresh the data is; the other tabs: their own result
       var text = data.unavailable ? t.offline : data.stale.length ? t.partial : t.up_to_date;
-      pill = '<span class="status ' + st.status + '" title="' + E.esc(updated || text) + '"><span class="dot"></span>' + E.esc(text) + '</span>';
+      if (head.pill) [tone, text] = head.pill;
+      pill = '<span class="status ' + tone + '" title="' + E.esc(head.pill ? text : updated || text) + '"><span class="dot"></span><span class="st">' + E.esc(text) + '</span></span>';
     }
+    var line = [home ? who : head.line, home || !head.pill ? updated : ''].filter(Boolean).join(' · ');
     banner.querySelector('.hinfo').innerHTML =
-      '<div class="logo ' + st.status + '" title="' + E.esc(updated || title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + (B ? B.schoolPath : '') + '"/></svg>' +
+      '<div class="logo ' + tone + '" title="' + E.esc(updated || title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + (head.icon || (B ? B.schoolPath : '')) + '"/></svg>' +
       '<span class="brand" aria-hidden="true">' + E.icon + '</span></div>' +
       '<div class="titles"><div class="title-row"><div class="name">' + E.esc(title) + '</div>' + pill + '</div>' +
-      (B?.sub && this._closure ? B.sub([who, updated].filter(Boolean).join(' · '), this._closure, E.esc) : '<div class="sub">' + E.esc([who, updated].filter(Boolean).join(' · ')) + '</div>') + '</div>';
+      (home && B?.sub && this._closure ? B.sub(line, this._closure, E.esc) : '<div class="sub" title="' + E.esc(line) + '">' + E.esc(line) + '</div>') + '</div>';
     banner.querySelector('.hbtns').innerHTML =
       (data ? '<button class="hbtn' + (this._refreshing ? ' spinning' : '') + '" data-action="refresh" aria-label="' + E.esc(t.refresh) + '" title="' + E.esc(t.refresh) + '"><ha-icon icon="mdi:refresh"></ha-icon></button>' : '') +
       (data?.url ? '<button class="hbtn" data-action="open" aria-label="' + E.esc(t.open_ent) + '" title="' + E.esc(t.open_ent) + '"><ha-icon icon="mdi:open-in-new"></ha-icon></button>' : '');
@@ -1296,13 +1310,11 @@ export class EducartablePanel extends HTMLElement {
     return [
       ':host { display: block; min-height: 100vh; background: transparent; color: var(--primary-text-color); font-family: var(--paper-font-body1_-_font-family, inherit); }',
       // Illustrated header (the card's banner, see window.Educartable.banner.styles), across the page.
-      // The round buttons at the right edge, as on the other ha-* panels; the school corner just left of them.
-      '.banner { margin: 0; --eo-scene-w: min(260px, 38%); --eo-btns: 0px; }',
+      // The round buttons at the right edge, as on the other ha-* panels; the picture just left of them.
+      '.banner { margin: 0; --eo-btns: 0px; }',
       '.banner:has(.hbtns .hbtn) { --eo-btns: 54px; }',
       '.banner:has(.hbtns .hbtn + .hbtn) { --eo-btns: 94px; }',
-      '.banner .eo-scene { right: var(--eo-btns); } .banner:has(.hbtns .hbtn) .eo-scene { --sf2: 26px; }',
-      '.scene { display: contents; }',
-      '.htext { left: 8px; right: calc(var(--eo-scene-w) + var(--eo-btns) + 16px); top: 0; gap: 8px; }',
+      '.htext { left: 8px; top: 0; gap: 8px; }',
       '.hinfo { display: flex; align-items: center; gap: 16px; min-width: 0; }',
       'ha-menu-button { flex: none; color: var(--eo-text); }',
       '.banner .logo { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; margin-left: 4px; }',
@@ -1482,8 +1494,8 @@ export class EducartablePanel extends HTMLElement {
       '.reply textarea { flex: 1; min-width: 0; }',
       '.msg.ok { color: color-mix(in srgb, var(--success-color, #43a047) 55%, var(--primary-text-color)); }',
       '@media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } .dgrid .todo-box { grid-column: auto; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }',
-      '@media (max-width: 600px) { .page { padding: 12px; } .banner { --eo-scene-w: 0px; } .eo-scene { display: none; } .htext { right: calc(var(--eo-btns) + 12px); } .name { font-size: 17px; }' +
-        ' .hbtns { right: 12px; } .status { display: none; } .wday .wl { font-size: 11px; } .week { gap: 4px; } }',
+      '@media (max-width: 600px) { .page { padding: 12px; }' +
+        ' .hbtns { right: 12px; } .wday .wl { font-size: 11px; } .week { gap: 4px; } }',
       '@media (prefers-reduced-motion: reduce) { .spinning ha-icon { animation: none; opacity: .5; } }',
     ].join('\n');
   }
