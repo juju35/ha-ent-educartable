@@ -102,6 +102,9 @@ carries the new version, updated together in one commit:
   assembles each into `custom_components/educartable/frontend/<stem>.js` (scripts/bundle.mjs, needs acorn); those
   files are build output, git-ignored and **not committed** — build before pytest, the screenshots or
   `scripts/split-frontend.mjs`. `educartable-badge.js` stays committed as it is.
+- The panel's header, one per tab: `src/educartable-panel/header.js` (what each tab says, `HD_HEADS`, and the data its scene draws),
+  `header-scenes.js` (one scene per tab, day and night), `header-kit.js` (drawing bricks; ids are counted per picture, so
+  that the same data gives the same picture) and `header-icons.js`. The cards keep theirs (`illustrated-header.js`).
 - The modules share one scope once assembled (a classic script): keep top-level names unique across them. A new module
   must be listed in its `index.js`, in load order.
 

@@ -880,10 +880,7 @@ def main():
             animate(context, {"file": f"refreshing{suffix}", "theme": theme, "config": {}})
         # The illustrated header, one GIF per animation, card and panel, day and night: the liaison book to sign (the
         # envelope bobs, its count blinks: 2 s and 1.6 s, looped over 8 s) and homework left (the pen writes, 1 s).
-        headers = (
-            ("card-header", {"config": {}, "crop": ".banner"}),
-            ("panel-header", {"panel": "home", "width": 960, "crop": ".banner"}),
-        )
+        headers = (("card-header", {"config": {}, "crop": ".banner"}),)
         for name, base in headers:
             for theme, suffix in (("light", ""), ("dark", "-dark")):
                 animate(

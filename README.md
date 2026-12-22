@@ -127,7 +127,7 @@ The secrets are read again at every update: after a password change, editing the
 - **Show the Educartable panel in the sidebar** — on by default.
 - **Tabs shown in the panel** — Homework, Liaison book, News: a hidden tab also leaves the home page.
 - **Hide the top bar** — *No*, *For everyone* or *For non-admins*: the tabs stay alone at the top of the panel.
-- **Header on phones** — *Normal* or *Tall*: 118 px, with the school corner under the title and the buttons.
+- **Header on phones** — *Normal* or *Tall*: 118 px, with the whole picture under the title and the buttons.
 
 ### Card
 
@@ -172,7 +172,7 @@ It takes the same options as `custom:educartable-card` (both: set in the same vi
 
 ### Panel
 
-The **Educartable** entry of the sidebar opens a panel under the card's illustrated header (school corner, status in the icon's colour, refresh and open buttons), one tab per part of the portal (the tab is kept in the address):
+The **Educartable** entry of the sidebar opens a panel under an illustrated header (one picture per tab, status in the icon's colour, refresh and open buttons), one tab per part of the portal (the tab is kept in the address):
 
 | Tab | Content |
 |---|---|
@@ -183,6 +183,8 @@ The **Educartable** entry of the sidebar opens a panel under the card's illustra
 | Class life | The cahier de vie: the class's posts with their photos and links, a heart to like them (with the count) and their conversation with the teacher when it is open |
 | School reports | The livret of each child: school reports and attestations, their PDF, and *Sign* (as consulted, with the signer's name) for those still to sign |
 | Settings | The account options and *Follow a child* (the tracking code the school gives; the child's device appears at once); only administrators can change them |
+
+Each tab has its own picture in the header, drawn from your data by day and by night: the playground, the play mat and its puzzle, a piece missing for each homework left, the children's lockers and the liaison book to sign, the puppet theatre announcing the news, the painting corner, the giraffe and the school reports, and the busy board of the settings. The title is Educartable on Home and the tab's name on the others, with its own result beside it (homework left, words to sign…). On a phone the most telling part of the picture stays beside the text. When the portal cannot be reached, the picture turns grey.
 
 With several accounts, a menu at the right of the tabs switches between them. The child filter and *Hide done* are remembered in the browser, and the tabs can be browsed with the arrow keys. On scroll, the top bar folds into a compact sticky bar with round icon tabs.
 
@@ -256,7 +258,7 @@ actions:
 
 ### Animations
 
-The illustrated header of the card and of the panel plays what is waiting: with a message to sign the envelope bobs and its count blinks; with homework left (everything signed), the pen writes on the sheet. When everything is done, the ticked sheet stays still. Animations stop when the system asks for reduced motion.
+The illustrated header of the card plays what is waiting: with a message to sign the envelope bobs and its count blinks; with homework left (everything signed), the pen writes on the sheet. When everything is done, the ticked sheet stays still. Animations stop when the system asks for reduced motion.
 
 Card header, liaison book to sign and homework left:
 
@@ -264,13 +266,6 @@ Card header, liaison book to sign and homework left:
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/card-header-liaison-book.gif" alt="card header, liaison book to sign" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/card-header-liaison-book-dark.gif" alt="card header, liaison book to sign, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/card-header-homework.gif" alt="card header, homework left" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/card-header-homework-dark.gif" alt="card header, homework left, dark" width="400"> |
-
-Panel header, liaison book to sign and homework left:
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-header-liaison-book.gif" alt="panel header, liaison book to sign" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-header-liaison-book-dark.gif" alt="panel header, liaison book to sign, dark" width="480"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-header-homework.gif" alt="panel header, homework left" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-header-homework-dark.gif" alt="panel header, homework left, dark" width="480"> |
 
 While the portal is read, the refresh button spins until the update finishes.
 

@@ -126,4 +126,4 @@ export var EDUCARTABLE_BANNER_STYLES = [
 ].join('\n');
 
 // The panel draws the same illustrated header as the card.
-window.Educartable.banner = { scene: educartableSceneSvg, state: educartableHeaderState, isNight: educartableIsNight, styles: EDUCARTABLE_BANNER_STYLES, schoolPath: EDUCARTABLE_SCHOOL_PATH, sub: educartableSubHtml };
+window.Educartable.banner = { scene: educartableSceneSvg, state: educartableHeaderState, closure: closureSceneSvg, isNight: educartableIsNight, styles: EDUCARTABLE_BANNER_STYLES, schoolPath: EDUCARTABLE_SCHOOL_PATH, sub: educartableSubHtml };
