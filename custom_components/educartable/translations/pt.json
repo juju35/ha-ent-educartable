@@ -80,7 +80,8 @@
           "notify_services": "Ações de notificação",
           "show_panel": "Mostrar este painel na barra lateral",
           "panel_tabs": "Separadores mostrados no painel",
-          "hide_header": "Ocultar a barra superior"
+          "hide_header": "Ocultar a barra superior",
+          "phone_header": "Cabeçalho no telemóvel"
         },
         "data_description": {
           "scan_interval": "O Educartable é partilhado por toda a escola: 10 minutos no mínimo.",
@@ -432,6 +433,12 @@
         "off": "Não",
         "all": "Para todos",
         "non_admin": "Para não administradores"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normal",
+        "tall": "Alto"
       }
     }
   }

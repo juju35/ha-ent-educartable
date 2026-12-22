@@ -80,7 +80,8 @@
           "notify_services": "Akcie upozornení",
           "show_panel": "Zobraziť tento panel na bočnom paneli",
           "panel_tabs": "Karty zobrazené v paneli",
-          "hide_header": "Skryť horný panel"
+          "hide_header": "Skryť horný panel",
+          "phone_header": "Hlavička v telefóne"
         },
         "data_description": {
           "scan_interval": "Educartable používa celá škola: minimálne 10 minút.",
@@ -432,6 +433,12 @@
         "off": "Nie",
         "all": "Pre všetkých",
         "non_admin": "Pre neadministrátorov"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normálna",
+        "tall": "Vysoká"
       }
     }
   }

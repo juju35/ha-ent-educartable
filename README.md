@@ -127,6 +127,7 @@ The secrets are read again at every update: after a password change, editing the
 - **Show the Educartable panel in the sidebar** — on by default.
 - **Tabs shown in the panel** — Homework, Liaison book, News: a hidden tab also leaves the home page.
 - **Hide the top bar** — *No*, *For everyone* or *For non-admins*: the tabs stay alone at the top of the panel.
+- **Header on phones** — *Normal* or *Tall*: 118 px, with the school corner under the title and the buttons.
 
 ### Card
 
@@ -316,6 +317,8 @@ Home (child filter, week, tiles, To do, news, next appointments and notification
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel.png" alt="panel" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-dark.png" alt="panel dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-bare.png" alt="panel, top bar hidden" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-bare-dark.png" alt="panel, top bar hidden, dark" width="480"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/phone.png" alt="On a phone" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/phone-dark.png" alt="On a phone, dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/phone-tall.png" alt="On a phone, tall header" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/phone-tall-dark.png" alt="On a phone, tall header, dark" width="260"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-homework.png" alt="panel, homework" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-homework-dark.png" alt="panel, homework, dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-words.png" alt="panel, liaison book" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-words-dark.png" alt="panel, liaison book, dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-news.png" alt="panel, news" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-ent-educartable/main/screenshots/panel-news-dark.png" alt="panel, news, dark" width="480"> |

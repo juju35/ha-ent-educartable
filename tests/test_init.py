@@ -358,6 +358,7 @@ async def test_card_and_panel_attributes(hass: HomeAssistant, api) -> None:
     assert last.attributes["account"] == {"name": "Parent Test"}
     assert last.attributes["panel_tabs"] == ["homework", "words", "news", "activities", "documents"]
     assert last.attributes["hide_header"] == "off"
+    assert last.attributes["phone_header"] == "normal"
 
 
 async def test_panel_follows_the_option(hass: HomeAssistant, api) -> None:
@@ -386,7 +387,12 @@ async def test_settings_websocket(hass: HomeAssistant, api, hass_ws_client) -> N
             "id": 2,
             "type": "educartable/settings/update",
             "entry_id": entry.entry_id,
-            "options": {"scan_interval": 5, "panel_tabs": ["news", "homework"], "hide_header": "all"},
+            "options": {
+                "scan_interval": 5,
+                "panel_tabs": ["news", "homework"],
+                "hide_header": "all",
+                "phone_header": "tall",
+            },
         }
     )
     res = await client.receive_json()
@@ -395,6 +401,7 @@ async def test_settings_websocket(hass: HomeAssistant, api, hass_ws_client) -> N
     assert res["result"]["options"]["scan_interval"] == 10
     assert res["result"]["options"]["panel_tabs"] == ["homework", "news"]
     assert entry.options["hide_header"] == "all"
+    assert entry.options["phone_header"] == "tall"
     await client.send_json({"id": 3, "type": "educartable/settings/update", "entry_id": "nope", "options": {}})
     res = await client.receive_json()
     assert not res["success"]
@@ -412,6 +419,7 @@ async def test_options_flow_has_the_panel_options(hass: HomeAssistant, api) -> N
             "show_panel": True,
             "panel_tabs": ["words"],
             "hide_header": "non_admin",
+            "phone_header": "tall",
         },
     )
     assert result["data"] == {
@@ -421,6 +429,7 @@ async def test_options_flow_has_the_panel_options(hass: HomeAssistant, api) -> N
         "show_panel": True,
         "panel_tabs": ["words"],
         "hide_header": "non_admin",
+        "phone_header": "tall",
     }
 
 

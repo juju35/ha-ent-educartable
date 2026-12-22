@@ -80,7 +80,8 @@
           "notify_services": "Acțiuni de notificare",
           "show_panel": "Afișează acest panou în bara laterală",
           "panel_tabs": "File afișate în panou",
-          "hide_header": "Ascunde bara de sus"
+          "hide_header": "Ascunde bara de sus",
+          "phone_header": "Antet pe telefon"
         },
         "data_description": {
           "scan_interval": "Educartable este folosit de toată școala: minimum 10 minute.",
@@ -432,6 +433,12 @@
         "off": "Nu",
         "all": "Pentru toți",
         "non_admin": "Pentru non-administratori"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normal",
+        "tall": "Înalt"
       }
     }
   }

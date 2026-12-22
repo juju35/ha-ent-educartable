@@ -80,7 +80,8 @@
           "notify_services": "Benachrichtigungsaktionen",
           "show_panel": "Dieses Panel in der Seitenleiste anzeigen",
           "panel_tabs": "Im Panel angezeigte Reiter",
-          "hide_header": "Obere Leiste ausblenden"
+          "hide_header": "Obere Leiste ausblenden",
+          "phone_header": "Kopfzeile auf dem Smartphone"
         },
         "data_description": {
           "scan_interval": "Educartable wird von der ganzen Schule genutzt: mindestens 10 Minuten.",
@@ -432,6 +433,12 @@
         "off": "Nein",
         "all": "Für alle",
         "non_admin": "Für Nicht-Admins"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normal",
+        "tall": "Hoch"
       }
     }
   }

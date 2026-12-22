@@ -4,4 +4,5 @@ import "../school.js";
 import "./tabs.js";
 import "./fold-css.js";
 import "./fold.js";
+import "./phone.js";
 import "./panel.js";

@@ -80,7 +80,8 @@
           "notify_services": "Meldingsacties",
           "show_panel": "Dit paneel in de zijbalk tonen",
           "panel_tabs": "Tabbladen in het paneel",
-          "hide_header": "Bovenste balk verbergen"
+          "hide_header": "Bovenste balk verbergen",
+          "phone_header": "Koptekst op telefoons"
         },
         "data_description": {
           "scan_interval": "Educartable wordt door de hele school gedeeld: minimaal 10 minuten.",
@@ -432,6 +433,12 @@
         "off": "Nee",
         "all": "Voor iedereen",
         "non_admin": "Voor niet-beheerders"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normaal",
+        "tall": "Hoog"
       }
     }
   }

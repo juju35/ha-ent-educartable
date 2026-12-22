@@ -80,7 +80,8 @@
           "notify_services": "Actions de notification",
           "show_panel": "Afficher le panneau Educartable dans la barre latérale",
           "panel_tabs": "Onglets affichés dans le panneau",
-          "hide_header": "Masquer la barre du haut"
+          "hide_header": "Masquer la barre du haut",
+          "phone_header": "En-tête sur téléphone"
         },
         "data_description": {
           "scan_interval": "Educartable est partagé par toute l'école : 10 minutes minimum.",
@@ -432,6 +433,12 @@
         "off": "Non",
         "all": "Pour tout le monde",
         "non_admin": "Pour les non-administrateurs"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normal",
+        "tall": "Haut"
       }
     }
   }

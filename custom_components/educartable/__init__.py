@@ -50,6 +50,7 @@ from .const import (
     CONF_HOMEWORK_DAYS,
     CONF_NOTIFY,
     CONF_PANEL_TABS,
+    CONF_PHONE_HEADER,
     CONF_SCAN_INTERVAL,
     CONF_SHOW_PANEL,
     DEFAULT_SHOW_PANEL,
@@ -60,6 +61,7 @@ from .const import (
     PANEL_ICON,
     PANEL_TABS,
     PANEL_URL_PATH,
+    PHONE_HEADERS,
     SERVICE_ANSWER_SURVEY,
     SERVICE_BOOK,
     SERVICE_CANCEL_BOOKING,
@@ -470,6 +472,7 @@ def ws_settings(hass: HomeAssistant, connection: websocket_api.ActiveConnection,
                 vol.Optional(CONF_SHOW_PANEL): bool,
                 vol.Optional(CONF_PANEL_TABS): [vol.In(PANEL_TABS)],
                 vol.Optional(CONF_HIDE_HEADER): vol.In(HIDE_HEADER_CHOICES),
+                vol.Optional(CONF_PHONE_HEADER): vol.In(PHONE_HEADERS),
             }
         ),
     }
