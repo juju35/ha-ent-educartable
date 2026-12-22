@@ -54,7 +54,7 @@ export function educartableSceneSvg(st, night) {
     done: () => (st.closure ? '' : `${sheet}<circle cx="11" cy="10" r="6.4" fill="#2fae54" stroke="#fff" stroke-width="1.2"/><path d="M8.2 10.200l2 2.200l3.9 -4.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
     off: () => '<rect x="-15" y="-13" width="30" height="26" rx="6" fill="#fff" stroke="#e5383b" stroke-width="1.4"/><path d="M-8 5q-4 -1 -3 -5q1 -3 4 -3q1 -5 6 -5q5 0 6 5q4 0 4.5 3.500q0 4 -4 4.500Z" fill="#8b98a8"/><path d="M-9 -8L9 9" stroke="#e5383b" stroke-width="2.2" stroke-linecap="round"/>',
   }[st.kind]();
-  const [x, y] = st.kind === 'off' ? [318, 34] : st.closure ? [378, 43] : st.kind === 'msg' ? [320, 31] : [319, 31];
+  const [x, y] = st.kind === 'off' ? [318, 34] : st.closure ? [352, 42] : st.kind === 'msg' ? [320, 31] : [319, 31];
   const picture = schoolRoomSvg(night) + (st.closure ? closureSceneSvg(st.closure, night) : '');
   return `<svg class="eo-scene" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     ${st.kind === 'off' ? `<g class="eo-off">${picture}</g>` : picture}
