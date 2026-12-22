@@ -69,10 +69,10 @@ export function educartableSceneSvg(st, night, uid, low) {
   return open +
     '<defs><linearGradient id="' + g + 'bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef5a5e"/><stop offset="1" stop-color="#d93c40"/></linearGradient></defs>' +
     plank +
-    '<g transform="translate(120 62)"><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#' + g + 'bag)"/><rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/>' +
+    '<g transform="translate(120 62)"><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#' + g + 'bag)"/><rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/><path d="M-13 -6v-17q0 -4 5 -4H8q5 0 5 4v17M-8 -5H8" stroke="#fff1df" stroke-width=".8" opacity=".65" fill="none" stroke-dasharray="2 1.5"/><path d="M-7 -19H7" stroke="#fff" opacity=".5"/><path d="M6 -19v4" stroke="#ffc65b" stroke-width="1.6"/>' +
     '<path d="M-8 -30 q0 -8 8 -8 q8 0 8 8" stroke="#c43a3a" stroke-width="2.4" fill="none"/></g>' +
     books +
-    floating + '</svg>';
+    '<path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>' + floating + '</svg>';
 }
 
 // The subtitle: the children, then the school closure, which stays whole while the names are cut first.
