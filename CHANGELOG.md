@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0 - 2026-12-22
+
+### Features
+- Add detail to the schoolbag and books in the illustrated header.
+
 ## 1.7.0 - 2026-12-22
 
 ### Features
