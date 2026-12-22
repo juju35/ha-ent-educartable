@@ -1,52 +1,37 @@
 // ── the illustrated header while school is closed ─────────────────────────────
-// The schoolbag becomes a suitcase, with what goes with the season (`scene`, see school.js) at its right: a fir tree
-// and a present (christmas), a snowman (winter), a tree in blossom (spring), a parasol (summer), autumn leaves (autumn),
-// bunting (flags: a public holiday or a bridge day). With something `waiting` (messages, homework…) the caller keeps
-// its books and what floats over them, and only the small piece at the far right follows the season.
-// Drawn on the 200 × 80 picture, the shelf at y = 62. `shrink` scales the season's piece under the header buttons.
-// The snow and the caps take their colour from the banner (--cl-snow, --cl-edge), day or night.
-export function closureSceneSvg(scene, waiting, shrink) {
-  const flakes = [[110, 10], [120, 22], [133, 12], [146, 26], [178, 40], [192, 34], [141, 46], [174, 30]]
-    .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? 1 : 1.5}"/>`).join("");
-  const snow = `<g fill="var(--cl-snow, #a9c3da)">${flakes}</g>`;
-  const dots = (list) => list.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
-  const pennants = (list) => list.map(([x, y, c]) => `<path d="M${x - 4.5} ${y}h9l-4.5 8z" fill="${c}"/>`).join("");
-  // [behind the suitcase, the season's piece standing at x = 0, the small piece standing at x = 0]
-  const [back, tall, small] = {
-    christmas: [
-      snow,
-      `<rect x="-2" y="-5" width="4" height="5" fill="#7a4a24"/><path d="M0 -42l10 15h-5l9 12h-6l7 10h-30l7 -10h-6l9 -12h-5z" fill="#2e8b57"/><path d="M0 -42l5 7.5q-5 3 -10 0z" fill="#fff" stroke="var(--cl-edge, #c9d6e2)" stroke-width=".5"/>${dots([[-4, -19, 1.7, "#e5484d"], [5, -22, 1.7, "#f5b400"], [6, -9, 1.7, "#e5484d"], [-6, -9, 1.7, "#8fbaff"], [0, -13, 1.7, "#f5b400"]])}`,
-      `<rect x="-7" y="-11" width="14" height="11" rx="1" fill="#e5484d"/><path d="M0 -11v11M-7 -6h14" stroke="#ffe08a" stroke-width="2"/><path d="M0 -11q-6 -6 -6 -1zM0 -11q6 -6 6 -1z" fill="#ffe08a"/>`,
-    ],
-    winter: [
-      snow,
-      `<g fill="#fff" stroke="var(--cl-edge, #c9d6e2)" stroke-width=".8"><circle cx="0" cy="-10" r="10"/><circle cx="0" cy="-25" r="7.5"/></g><path d="M-8 -18.5h16" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/><path d="M5 -18v8" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/><path d="M-7 -31h14M-4.5 -32v-7h9v7z" fill="#3c4558" stroke="#3c4558" stroke-width="1.6"/>${dots([[-2.6, -26.5, 0.9, "#333"], [2.6, -26.5, 0.9, "#333"], [0, -12, 0.9, "#333"], [0, -7, 0.9, "#333"]])}<path d="M0 -24.5l6 1.4l-6 1z" fill="#f08a24"/>`,
-      `<path d="M-8 0a8 6 0 0 1 16 0z" fill="#fff" stroke="var(--cl-edge, #c9d6e2)" stroke-width=".8"/>`,
-    ],
-    spring: [
-      "",
-      `<path d="M0 0v-20M0 -12l7 -7M0 -9l-6 -6" stroke="#7a4a24" stroke-width="3" fill="none"/>${dots([[-8, -23, 9, "#f4a9c0"], [8, -23, 9, "#f7bfd0"], [0, -31, 9, "#f28fae"], [-9, -25, 1.3, "#fff"], [6, -21, 1.3, "#fff"], [1, -33, 1.3, "#fff"], [9, -27, 1.3, "#fff"], [-3, -27, 1.3, "#fff"]])}`,
-      `<path d="M-4 0v-8M4 0v-6" stroke="#43a047" stroke-width="1.6"/><path d="M-7 -13l1.5 1.5l1.5 -2l1.5 2l1.5 -1.5v3a3 3 0 0 1 -6 0z" fill="#e5484d"/><path d="M1 -11l1.5 1.5l1.5 -2l1.5 2l1.5 -1.5v3a3 3 0 0 1 -6 0z" fill="#f5b400"/>`,
-    ],
-    summer: [
-      `<circle cx="101" cy="14" r="7" fill="#f5b400"/>`,
-      `<path d="M4 0L1 -32" stroke="#a9855a" stroke-width="2"/><path d="M-20 -25a22 16 -6 0 1 43 -5z" fill="#e5484d"/><path d="M-6 -26.7q2 -11 7 -14q7 3 9 12z" fill="#fff"/>`,
-      `<path d="M-8 0q8 -10 16 0z" fill="#f2cf8d"/><path d="M0 -5v-8" stroke="#a9855a" stroke-width="1"/><path d="M0 -13l6 2l-6 2z" fill="#2f80ed"/>`,
-    ],
-    autumn: [
-      "",
-      `<path d="M0 0v-20M0 -12l7 -7" stroke="#7a4a24" stroke-width="3" fill="none"/>${dots([[-7, -24, 10, "#e07b2f"], [8, -24, 9, "#f5b400"], [0, -32, 9, "#cf5a2b"]])}`,
-      `<path d="M-8 0q3 -6 7 0z" fill="#e07b2f"/><path d="M-2 0q4 -8 9 0z" fill="#cf5a2b"/>`,
-    ],
-    flags: [
-      "",
-      "",
-      `<path d="M-4 0v-22" stroke="#a9855a" stroke-width="1.6"/><path d="M-4 -22l12 4l-12 4z" fill="#e5484d"/>`,
-    ],
-  }[scene] || ["", "", ""];
-  const suitcase = `<g transform="translate(120 62)"><path d="M-6 -27v-6h12v6" fill="none" stroke="#7a4a24" stroke-width="2.4"/><rect x="-18" y="-27" width="36" height="25" rx="4" fill="#d98a3d"/><path d="M-10 -27v25M10 -27v25" stroke="#a8622a" stroke-width="3"/><rect x="-4" y="-18" width="9" height="7" rx="1" fill="#2f80ed"/><circle cx="-13" cy="-1.5" r="1.8" fill="#5b3a1e"/><circle cx="13" cy="-1.5" r="1.8" fill="#5b3a1e"/></g>`;
-  const place = (x, body) => (body ? `<g transform="translate(${x} 62)">${body}</g>` : "");
-  const bunting = `<path d="M142 34Q170 46 199 32" fill="none" stroke="#9aa3ae"/>${pennants([[149, 36.5, "#2f80ed"], [160, 39, "#f5b400"], [171, 39.5, "#e5484d"], [182, 38, "#43a047"], [193, 34.5, "#2f80ed"]])}`;
-  const season = scene === "flags" ? bunting : `<g transform="translate(160 62) scale(${shrink || 1})">${tall}</g>`;
-  return back + suitcase + (waiting ? place(189, small) : season + (scene === "flags" ? "" : place(187, small)));
+// A suitcase waits in the picture, with what goes with the season (`scene`, see school.js): a decorated fir tree and its
+// presents (christmas), a snowman (winter), tulips and butterflies (spring), a parasol on the sand (summer), a pumpkin
+// and falling leaves (autumn), bunting and balloons (flags: a public holiday or a bridge day). What is waiting (messages,
+// homework…) is drawn over it by the caller. No ids, so that two cards on a page never share one.
+const CLOSURE_SNOW = [[236, 10], [258, 24], [282, 8], [304, 20], [328, 10], [350, 26], [374, 8], [398, 22], [418, 12], [246, 42], [292, 38], [340, 44], [384, 40], [414, 46]];
+const CLOSURE_LEAVES = [[240, 12, 20], [268, 30, -30], [296, 14, 60], [322, 34, 10], [352, 12, -50], [384, 28, 35], [414, 14, -15], [252, 50, 70], [338, 52, -20]];
+
+export function closureSceneSvg(scene, night) {
+  const k = (day, dark) => (night ? dark : day);
+  const snow = () => `<g class="cl-snow" fill="#fff"${night ? "" : ' stroke="#9cc0de" stroke-width=".7"'}>${CLOSURE_SNOW.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.3 + (i % 3) * 0.5}"/>`).join("")}</g>`;
+  const leaf = ([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -5q6 1 5 6q-5 3 -9 0q-2 -4 4 -6" fill="${["#e8762c", "#d9402f", "#f2b03d"][i % 3]}"/><path d="M-3 2l-4 3" stroke="#8a4a1c" stroke-linecap="round"/></g>`;
+  const pennant = (i) => `<path d="M${222 + i * 18} ${(6 + Math.sin((Math.PI * (i + 0.5)) / 12) * 12).toFixed(1)}h12l-6 12Z" fill="${["#2f5fc4", "#fff", "#e5383b"][i % 3]}" stroke="#b9c5d1" stroke-width=".5"/>`;
+  const seasons = {
+    christmas: () => `${snow()}
+      <g transform="translate(398 80)"><rect x="-3.5" y="-8" width="7" height="8" fill="#7a4e30"/><path d="M0 -62L12 -42H7L17 -25H10L21 -7H-21L-10 -25H-17L-7 -42H-12Z" fill="#2f8f4f"/><path d="M0 -62L12 -42H7L17 -25H10L21 -7H0Z" fill="#237a41"/><path d="M0 -68l2 4.2l4.6 .6l-3.4 3.1l.9 4.5l-4.1 -2.3l-4.1 2.3l.9 -4.5l-3.4 -3.1l4.6 -.6Z" fill="#ffd257"/><circle cx="-5" cy="-40" r="2" fill="#ff5a5f"/><circle cx="5" cy="-32" r="2" fill="#ffd257"/><circle cx="-9" cy="-22" r="2" fill="#58c1ff"/><circle cx="8" cy="-18" r="2" fill="#ff5a5f"/><circle cx="0" cy="-26" r="2" fill="#fff"/><circle cx="-12" cy="-10" r="2" fill="#ffd257"/><circle cx="3" cy="-11" r="2" fill="#58c1ff"/><circle cx="14" cy="-9" r="2" fill="#ff8ac0"/><rect x="-27" y="-12" width="13" height="12" fill="#e5383b" rx="1"/><rect x="-22" y="-12" width="3" height="12" fill="#fff"/><path d="M-20.5 -12q-5 -6 -5 -1M-20.5 -12q5 -6 5 -1" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="-10" width="12" height="10" fill="#3f8fe0" rx="1"/><rect x="19.5" y="-10" width="3" height="10" fill="#ffd257"/></g>`,
+    winter: () => `${snow()}
+      <g transform="translate(398 80)"><circle cx="0" cy="-11" r="12" fill="#fff" stroke="#b9cbdc"/><circle cx="0" cy="-29" r="9" fill="#fff" stroke="#b9cbdc"/><circle cx="0" cy="-42.5" r="6.8" fill="#fff" stroke="#b9cbdc"/><rect x="-6" y="-54" width="12" height="7" fill="#33405a" rx="1"/><rect x="-9" y="-48.5" width="18" height="2.2" fill="#33405a" rx="1"/><circle cx="-2.3" cy="-43.5" r="0.9" fill="#24303d"/><circle cx="2.3" cy="-43.5" r="0.9" fill="#24303d"/><path d="M0 -42l8 1.5l-8 1Z" fill="#ff8a2b"/><path d="M-7 -37q7 4 14 0v3.5q-7 3.5 -14 0ZM4 -35l5 10l-4 1l-3 -9Z" fill="#e5383b"/><circle cx="0" cy="-29" r="1.1" fill="#24303d"/><circle cx="0" cy="-24" r="1.1" fill="#24303d"/><path d="M-8 -30l-12 -7M8 -30l12 -6" stroke="#7a4e30" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    spring: () => `<g transform="translate(398 80)"><path d="M-13 -17h26l-3 17h-20Z" fill="#d9734a"/><rect x="-15" y="-20" width="30" height="5" fill="#e88a5e" rx="1"/><path d="M-5.4 -19Q-9 -28 -9 -34" stroke="#4aa564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -43q0 9 5 9t5 -9l-3 3l-2 -5l-2 5Z" fill="#ff6f91"/><path d="M0 -19Q0 -28 0 -42" stroke="#4aa564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -51q0 9 5 9t5 -9l-3 3l-2 -5l-2 5Z" fill="#ffc531"/><path d="M5.4 -19Q9 -28 9 -33" stroke="#4aa564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 -42q0 9 5 9t5 -9l-3 3l-2 -5l-2 5Z" fill="#b06be0"/><path d="M-3 -20q-9 -4 -11 -13q9 2 11 13M3 -20q9 -4 11 -13q-9 2 -11 13" fill="#6bbf59"/></g>
+      <g transform="translate(364 18)"><path d="M0 0q-8 -8 -8 0q0 5 8 1q8 4 8 -1q0 -8 -8 0" fill="#ff9db8"/><path d="M0 -2v5" stroke="#33302a" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(384 8)"><path d="M0 0q-8 -8 -8 0q0 5 8 1q8 4 8 -1q0 -8 -8 0" fill="#8fc4ff"/><path d="M0 -2v5" stroke="#33302a" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+    summer: () => `<g transform="translate(398 80)"><path d="M-34 0q17 -9 36 -5t30 5Z" fill="#f3d79a"/><path d="M-2 -4L8 -50" stroke="#dfe5ea" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 -36Q-12 -62 12 -56Q36 -49 34 -25Q22 -36 8 -38Q-8 -42 -20 -36Z" fill="#ef5b62"/><path d="M-6 -40Q0 -58 12 -56Q22 -52 21 -33Q15 -37 8 -38Q0 -41 -6 -40Z" fill="#fff"/><circle cx="20" cy="-7" r="7" fill="#fff" stroke="#b9c5d1" stroke-width=".6"/><path d="M20 -14a7 7 0 0 1 6 3.5l-6 3.5ZM13.5 -9.5a7 7 0 0 0 1 7l5.5 -4.5Z" fill="#3f8fe0"/><path d="M27 -7a7 7 0 0 1 -4 6.5l-3 -6.5Z" fill="#ffc531"/></g>`,
+    autumn: () => `${CLOSURE_LEAVES.map(leaf).join("")}
+      <g transform="translate(398 80)"><ellipse cx="-7" cy="-11" rx="9" ry="11" fill="#e8762c"/><ellipse cx="7" cy="-11" rx="9" ry="11" fill="#e8762c"/><ellipse cx="0" cy="-11" rx="8" ry="11.5" fill="#f28c3c"/><path d="M0 -22q0 -5 4 -6" stroke="#5a7a2e" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-24 0q3 -8 10 -7q4 2 5 7ZM12 0q3 -7 9 -6q5 2 5 6Z" fill="#d9402f"/></g>`,
+    flags: () => `<path d="M212 4Q320 30 430 4" stroke="${k("#7b8794", "#a9b4c0")}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${Array.from({ length: 12 }, (_, i) => pennant(i)).join("")}
+      <path d="M384 54Q398 66 398 80" stroke="#8b98a8" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="384" cy="44" rx="7.5" ry="9.5" fill="#ffc531"/>
+      <circle cx="381.5" cy="40.5" r="1.7" fill="#fff" opacity=".6"/>
+      <path d="M398 42Q398 66 398 80" stroke="#8b98a8" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="398" cy="32" rx="7.5" ry="9.5" fill="#ff6f91"/>
+      <circle cx="395.5" cy="28.5" r="1.7" fill="#fff" opacity=".6"/>
+      <path d="M411 52Q398 66 398 80" stroke="#8b98a8" stroke-width="0.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="411" cy="42" rx="7.5" ry="9.5" fill="#58c1ff"/>
+      <circle cx="408.5" cy="38.5" r="1.7" fill="#fff" opacity=".6"/>`,
+  };
+  return `<g class="cl-bag"><g transform="translate(352 80)"><path d="M-6 -27v-5q0 -3 3 -3h6q3 0 3 3v5" stroke="#7a4e30" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-15" y="-27" width="30" height="25" fill="#e8892c" rx="4"/><rect x="-9.5" y="-27" width="3.5" height="25" fill="#000" opacity=".18"/><rect x="6" y="-27" width="3.5" height="25" fill="#000" opacity=".18"/><rect x="-3.5" y="-18" width="7" height="6" fill="#3f8fe0" rx="1"/><circle cx="-9" cy="-1" r="1.8" fill="#33302a"/><circle cx="9" cy="-1" r="1.8" fill="#33302a"/></g></g>${seasons[scene]?.() ?? ""}`;
 }

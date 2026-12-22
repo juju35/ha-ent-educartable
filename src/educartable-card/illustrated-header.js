@@ -1,9 +1,11 @@
 // ── illustrated header ────────────────────────────────────────────────────────
-// A school corner on the card's sky: the schoolbag and the exercise books on a shelf, then what is waiting —
-// the envelope of the liaison book with the number of messages to sign, a sheet with a writing pen (homework), or
-// a ticked sheet when everything is done. The header icon (mdi:school) takes the status colour.
+// A nursery school playground, then what is waiting: the envelope of the liaison book with the
+// number of messages to sign, a sheet with a writing pen and the number of homework, a ticked
+// sheet when everything is done, a crossed out cloud over the grey picture when the ENT cannot be reached.
+// The header icon (mdi:school) takes the status colour.
 import { EDUCARTABLE_ACCENT } from "./header-icon.js";
 import { closureSceneSvg } from "./closure-scene.js";
+import { schoolRoomSvg } from "./school-room.js";
 
 export var EDUCARTABLE_SCHOOL_PATH = 'M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z';
 
@@ -31,49 +33,50 @@ export function educartableHeaderState(data, config) {
   var toSign = config.show_words ? data.words.filter((w) => !w.signed).length : 0;
   var kind = toSign > 0 ? 'msg' : todo > 0 ? 'hw' : 'done';
   var status = data.stale.length ? 'warn' : kind === 'done' ? 'idle' : 'active';
-  return { kind: kind, status: status, unread: toSign };
+  return { kind: kind, status: status, unread: toSign, todo: todo };
 }
 
-// The scene, 200 × 80, drawn from its bottom right corner. `low` drops the floating sheet or envelope under the
-// header buttons at the top right (their number). While school is closed (`st.closure`), the picture is the season's
-// (closureSceneSvg); what is waiting stays over the books.
-export function educartableSceneSvg(st, night, uid, low) {
-  var g = 'eo' + uid;
-  var shelf = night ? '#3c4558' : '#c9b79c';
-  var paper = night ? '#e9edf3' : '#fff';
-  var line = night ? '#8a94a3' : '#9aa3ae';
-  var edge = night ? '#7c8696' : '#c9ced6';
-  var up = low ? 18 : 0;
-  var floating;
-  if (st.kind === 'msg') {
-    var n = st.unread > 9 ? '9+' : String(st.unread);
-    floating = '<g transform="translate(' + (low ? -10 : 0) + ' ' + up + ')"><g class="eo-bob"><rect x="150" y="10" width="36" height="20" rx="4" fill="' + paper + '" stroke="' + edge + '"/>' +
-      '<path d="M154 14 l14 8 l14 -8" stroke="#2f80ed" stroke-width="1.2" fill="none"/><circle class="eo-dot" cx="186" cy="10" r="' + (n.length > 1 ? 5.4 : 4.4) + '" fill="#e5484d"/>' +
-      '<text x="186" y="12.2" text-anchor="middle" font-size="6" font-weight="700" fill="#fff" font-family="sans-serif">' + n + '</text></g></g>';
-  } else {
-    var mark = st.kind === 'hw'
-      ? '<path class="eo-pen" d="M10 8 l6 -10" stroke="#f5b400" stroke-width="2" stroke-linecap="round"/>'
-      : st.kind === 'done'
-        ? '<circle cx="9" cy="6" r="5" fill="#43a047"/><path d="M6.6 6 l1.7 1.7 l3.2 -3.4" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-        : '';
-    floating = '<g transform="translate(170 ' + (22 + up) + ')"' + (st.kind === 'off' ? ' opacity=".55"' : '') + '><rect x="-12" y="-10" width="24" height="20" rx="2" fill="' + paper + '" stroke="' + edge + '"/>' +
-      '<path d="M-8 -4 h16 M-8 1 h12 M-8 6 h14" stroke="' + line + '"/>' + mark + '</g>';
-  }
-  var open = '<svg class="eo-scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">';
-  var plank = '<rect x="96" y="62" width="104" height="3" fill="' + shelf + '"/>';
-  var books = '<g transform="translate(160 62)"><rect x="-16" y="-4" width="32" height="4" fill="#2f80ed"/><rect x="-14" y="-8" width="28" height="4" fill="#f5b400"/><rect x="-15" y="-12" width="30" height="4" fill="#43a047"/></g>';
-  if (st.closure) {
-    var waiting = st.kind === 'msg' || st.kind === 'hw';
-    return open + plank + closureSceneSvg(st.closure, waiting, low > 1 ? 0.74 : low ? 0.84 : 1) + (waiting ? books + floating : '') + '</svg>';
-  }
-  return open +
-    '<defs><linearGradient id="' + g + 'bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef5a5e"/><stop offset="1" stop-color="#d93c40"/></linearGradient></defs>' +
-    plank +
-    '<g transform="translate(120 62)"><rect x="-16" y="-30" width="32" height="30" rx="5" fill="url(#' + g + 'bag)"/><rect x="-10" y="-22" width="20" height="10" rx="2" fill="#c43a3a"/><path d="M-13 -6v-17q0 -4 5 -4H8q5 0 5 4v17M-8 -5H8" stroke="#fff1df" stroke-width=".8" opacity=".65" fill="none" stroke-dasharray="2 1.5"/><path d="M-7 -19H7" stroke="#fff" opacity=".5"/><path d="M6 -19v4" stroke="#ffc65b" stroke-width="1.6"/>' +
-    '<path d="M-8 -30 q0 -8 8 -8 q8 0 8 8" stroke="#c43a3a" stroke-width="2.4" fill="none"/></g>' +
-    books +
-    '<path d="M148 60h22m-19 -4h18m-20 -4h22" stroke="#fff" opacity=".64" stroke-width="1.6" stroke-linecap="round"/>' + floating + '</svg>';
+// The scene, 230 × 80 (x 200 to 430), drawn from the banner's right edge; what is waiting floats clear of the header
+// buttons at the top right. While school is closed (`st.closure`), a suitcase and the season's piece join the picture
+// (closureSceneSvg). No ids, so that two cards on a page never share one.
+export function educartableSceneSvg(st, night) {
+  const paper = night ? '#e9edf3' : '#fff';
+  const line = night ? '#8a94a3' : '#5b8fd0';
+  const edge = night ? '#7c8696' : '#9fb4c8';
+  const badge = (x, y, count) => {
+    const n = count > 9 ? '9+' : String(count);
+    return `<circle class="eo-dot" cx="${x}" cy="${y}" r="${n.length > 1 ? 6.4 : 5.4}" fill="#e5383b"/><text x="${x}" y="${y + 2.7}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="sans-serif">${n}</text>`;
+  };
+  const sheet = `<rect x="-12" y="-10.5" width="26" height="24" rx="2" opacity=".18"/><rect x="-13" y="-12" width="26" height="24" rx="2" fill="${paper}" stroke="${edge}"/><path d="M-9 -6h17M-9 0h12M-9 6h9" stroke="${line}" stroke-width="1.2" stroke-linecap="round"/>`;
+  const waiting = {
+    msg: () => `<g class="eo-bob"><rect x="-17" y="-9.5" width="36" height="22" rx="3" opacity=".18"/><rect x="-18" y="-11" width="36" height="22" rx="3" fill="${paper}" stroke="${edge}"/><path d="M-15.5 -8.500L0 3.500L15.5 -8.5" stroke="#2f80ed" stroke-width="1.7" fill="none" stroke-linejoin="round"/>${badge(18, -10, st.unread)}</g>`,
+    hw: () => `${sheet}<g class="eo-pen"><path d="M3 8L13 -8" stroke="#f5b400" stroke-width="3.4" stroke-linecap="round"/><path d="M1.6 10.400L3 8" stroke="#3c3c3c" stroke-width="2" stroke-linecap="round"/></g>${st.todo ? badge(13, -11, st.todo) : ''}`,
+    done: () => (st.closure ? '' : `${sheet}<circle cx="11" cy="10" r="6.4" fill="#2fae54" stroke="#fff" stroke-width="1.2"/><path d="M8.2 10.200l2 2.200l3.9 -4.5" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    off: () => '<rect x="-15" y="-13" width="30" height="26" rx="6" fill="#fff" stroke="#e5383b" stroke-width="1.4"/><path d="M-8 5q-4 -1 -3 -5q1 -3 4 -3q1 -5 6 -5q5 0 6 5q4 0 4.5 3.500q0 4 -4 4.500Z" fill="#8b98a8"/><path d="M-9 -8L9 9" stroke="#e5383b" stroke-width="2.2" stroke-linecap="round"/>',
+  }[st.kind]();
+  const [x, y] = st.kind === 'off' ? [318, 34] : st.closure ? [352, 42] : st.kind === 'msg' ? [320, 31] : [319, 31];
+  const picture = schoolRoomSvg(night) + (st.closure ? closureSceneSvg(st.closure, night) : '');
+  return `<svg class="eo-scene" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    ${st.kind === 'off' ? `<g class="eo-off">${picture}</g>` : picture}
+    ${waiting ? `<g transform="translate(${x} ${y})">${waiting}</g>` : ''}</svg>`;
 }
+
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+export const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".banner");
+  const box = banner?.querySelector?.(".eo-scene")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
+};
 
 // The subtitle: the children, then the school closure, which stays whole while the names are cut first.
 export function educartableSubHtml(who, closure, esc) {
@@ -83,11 +86,13 @@ export function educartableSubHtml(who, closure, esc) {
 }
 
 export var EDUCARTABLE_BANNER_STYLES = [
-  '.banner { position: relative; height: 90px; overflow: hidden; margin-bottom: 10px; --eo-g: 10px; --eo-scene-w: min(200px, 56%); background: #fdf3e7; --eo-text: #0d2a45; --eo-muted: #3b5b78; --cl-snow: #a9c3da; --cl-edge: #c9d6e2; }',
-  '.banner.night { background: #2a2a36; --eo-text: #fff; --eo-muted: rgba(255,255,255,.78); --cl-snow: #fff; --cl-edge: #e9edf3; }',
-  '.eo-scene { position: absolute; right: 0; bottom: var(--eo-g); height: calc(100% - var(--eo-g)); width: var(--eo-scene-w); }',
-  '.eo-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--eo-g); background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }',
-  '.night .eo-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5a4634; }',
+  '.banner { position: relative; height: 90px; overflow: hidden; margin-bottom: 10px; --eo-g: 10px; --eo-scene-w: min(200px, 56%); background: linear-gradient(90deg, #f1f8ff 0%, #e2f1fd 34%, #b9def8 70%, #9fd0f3 100%); --eo-text: #0d2a45; --eo-muted: #3b5b78; }',
+  '.banner.night { background: linear-gradient(90deg, #1b2f52 0%, #15284a 36%, #0f1f3d 72%, #0a1830 100%); --eo-text: #fff; --eo-muted: rgba(255,255,255,.78); }',
+  '.eo-scene { position: absolute; right: 0; bottom: var(--eo-g); width: 230px; height: 80px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }',
+  // The ENT cannot be reached: everything turns grey.
+  '.eo-off { filter: grayscale(1); opacity: .55; } .banner:has(.eo-off) { background: linear-gradient(#ececec, #d8d8d8); } .banner.night:has(.eo-off) { background: linear-gradient(#3a3a3a, #4a4a4a); } .banner:has(.eo-off) .eo-ground { filter: grayscale(1); }',
+  '.eo-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--eo-g); background: repeating-linear-gradient(90deg, #5aa83d 0 22px, #6cbb4c 22px 44px); }',
+  '.night .eo-ground { background: repeating-linear-gradient(90deg, #1f4a2a 0 22px, #245433 22px 44px); }',
   '.htext { position: absolute; z-index: 1; left: 12px; top: 6px; bottom: calc(var(--eo-g) + 4px); right: calc(var(--eo-scene-w) * .55); display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--eo-text); }',
   '.banner .logo { position: relative; --c: #2f80ed; color: var(--c); background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }',
   '.banner.night .logo { --c: #8fbaff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }',
@@ -115,7 +120,7 @@ export var EDUCARTABLE_BANNER_STYLES = [
   '.eo-dot { animation: eo-blink 1.6s ease-in-out infinite; }',
   '@keyframes eo-write { 50% { transform: translateY(3px); } }',
   '@keyframes eo-blink { 50% { opacity: .55; } }',
-  '@container (max-width: 320px) { .banner .logo { display: grid; } }',
+  '@container (max-width: 320px) { .banner .logo { display: grid; } .eo-scene { width: 172px; height: 60px; } }',
   '@container (max-width: 220px) { .eo-scene { display: none; } .htext { right: 36px; } }',
   '@media (prefers-reduced-motion: reduce) { .eo-pen, .eo-bob, .eo-dot { animation: none; } }',
 ].join('\n');

@@ -3,9 +3,8 @@ import { schoolNotice } from "../school.js";
 import { EDUCARTABLE_ACCENT, EDUCARTABLE_ICON } from "./header-icon.js";
 import { EDUCARTABLE_DEFAULTS } from "./i18n-helpers.js";
 import { educartableAccounts, educartableCanAct, educartableChanged, educartableData, educartableErrorText, educartableEsc, educartableFormat, educartableHomeworkRow, educartableHydrate, educartableInDialog, educartableItemStyles, educartableLocale, educartableMarkRead, educartableNewsRow, educartableOpenFile, educartableRefresh, educartableSetDone, educartableSetTimeFormat, educartableSign, educartableSortedHomework, educartableT, educartableTime, educartableWordRow } from "./helpers.js";
-import { EDUCARTABLE_BANNER_STYLES, EDUCARTABLE_SCHOOL_PATH, educartableHeaderState, educartableIsNight, educartableSceneSvg, educartableSubHtml, educartableTextWidth } from "./illustrated-header.js";
+import { EDUCARTABLE_BANNER_STYLES, EDUCARTABLE_SCHOOL_PATH, educartableHeaderState, educartableIsNight, educartableSceneSvg, educartableSubHtml, educartableTextWidth, fitScene } from "./illustrated-header.js";
 
-export var educartableUid = 0;
 
 export var EDUCARTABLE_PANEL_PATH = 'educartable';
 
@@ -237,6 +236,11 @@ export class EducartableCard extends HTMLElement {
       });
       return;
     }
+    this._placePill();
+    fitScene(this._root, '.htext :is(.name, .sub, .status)', 0.5);
+  }
+
+  _placePill() {
     var t = this._root?.querySelector?.('.titles');
     var chip = t?.querySelector('.status');
     if (!chip?.getBoundingClientRect) return;
@@ -300,11 +304,10 @@ export class EducartableCard extends HTMLElement {
     }
     // The illustrated header: the school corner at the right, the status in the icon's colour (and in the pill), the
     // buttons at the top right.
-    this._uid = this._uid || ++educartableUid;
     var tools = buttons + this._detailButton(t);
     header.className = 'banner' + (educartableIsNight(this._hass, c) ? ' night' : '');
     educartableMorph(header,
-      educartableSceneSvg({ ...st, closure: this._closure?.scene }, header.classList.contains('night'), this._uid, tools.split('<button').length - 1) + '<div class="eo-ground"></div>' +
+      educartableSceneSvg({ ...st, closure: this._closure?.scene }, header.classList.contains('night')) + '<div class="eo-ground"></div>' +
       '<div class="htext"><div class="logo ' + st.status + '" title="' + educartableEsc(updated || title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + EDUCARTABLE_SCHOOL_PATH + '"/></svg>' +
       '<span class="brand" aria-hidden="true">' + EDUCARTABLE_ICON + '</span></div>' +
       titles(sub) + '</div>' +
