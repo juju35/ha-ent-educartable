@@ -80,7 +80,8 @@
           "notify_services": "Akcje powiadomień",
           "show_panel": "Pokaż ten panel na pasku bocznym",
           "panel_tabs": "Karty widoczne w panelu",
-          "hide_header": "Ukryj górny pasek"
+          "hide_header": "Ukryj górny pasek",
+          "phone_header": "Nagłówek na telefonie"
         },
         "data_description": {
           "scan_interval": "Z Educartable korzysta cała szkoła: co najmniej 10 minut.",
@@ -432,6 +433,12 @@
         "off": "Nie",
         "all": "Dla wszystkich",
         "non_admin": "Dla nie-administratorów"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normalny",
+        "tall": "Wysoki"
       }
     }
   }

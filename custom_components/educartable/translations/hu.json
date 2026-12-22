@@ -80,7 +80,8 @@
           "notify_services": "Értesítési műveletek",
           "show_panel": "A panel megjelenítése az oldalsávon",
           "panel_tabs": "A panelen látható lapok",
-          "hide_header": "Felső sáv elrejtése"
+          "hide_header": "Felső sáv elrejtése",
+          "phone_header": "Fejléc telefonon"
         },
         "data_description": {
           "scan_interval": "Az Educartable-t az egész iskola használja: legalább 10 perc.",
@@ -432,6 +433,12 @@
         "off": "Nem",
         "all": "Mindenkinek",
         "non_admin": "Nem rendszergazdáknak"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normál",
+        "tall": "Magas"
       }
     }
   }

@@ -80,7 +80,8 @@
           "notify_services": "Aviseringsåtgärder",
           "show_panel": "Visa den här panelen i sidofältet",
           "panel_tabs": "Flikar som visas i panelen",
-          "hide_header": "Dölj det övre fältet"
+          "hide_header": "Dölj det övre fältet",
+          "phone_header": "Sidhuvud på telefon"
         },
         "data_description": {
           "scan_interval": "Educartable delas av hela skolan: minst 10 minuter.",
@@ -432,6 +433,12 @@
         "off": "Nej",
         "all": "För alla",
         "non_admin": "För icke-administratörer"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normal",
+        "tall": "Hög"
       }
     }
   }

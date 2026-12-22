@@ -80,7 +80,8 @@
           "notify_services": "Azioni di notifica",
           "show_panel": "Mostra questo pannello nella barra laterale",
           "panel_tabs": "Schede mostrate nel pannello",
-          "hide_header": "Nascondi la barra superiore"
+          "hide_header": "Nascondi la barra superiore",
+          "phone_header": "Intestazione sul telefono"
         },
         "data_description": {
           "scan_interval": "Educartable è condiviso da tutta la scuola: almeno 10 minuti.",
@@ -432,6 +433,12 @@
         "off": "No",
         "all": "Per tutti",
         "non_admin": "Per i non amministratori"
+      }
+    },
+    "phone_header": {
+      "options": {
+        "normal": "Normale",
+        "tall": "Alta"
       }
     }
   }

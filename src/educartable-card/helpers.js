@@ -138,6 +138,8 @@ export function educartableData(hass, entryId) {
     panelTabs: Array.isArray(last?.attributes?.panel_tabs) ? last.attributes.panel_tabs : ['homework', 'words', 'news', 'activities', 'documents'],
     // Who the panel's top bar is hidden for (integration option): off, all or non_admin.
     hideHeader: last?.attributes?.hide_header || 'off',
+    // The panel's header on phones (integration option): normal or tall.
+    phoneHeader: last?.attributes?.phone_header || 'normal',
     updated: last && !down(last) ? last.state : null,
     stale: stale,
     states: [acc.carnet, acc.news, acc.documents, acc.activities, acc.notifications, acc.appointments, last].concat(acc.homework),

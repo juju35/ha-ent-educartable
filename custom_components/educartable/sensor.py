@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .config_flow import hide_header, panel_tabs
+from .config_flow import hide_header, panel_tabs, phone_header
 from .const import ACTIVITIES_KEPT, DOCUMENTS_KEPT, MESSAGES_KEPT, NEWS_KEPT, NOTIFICATIONS_KEPT
 from .coordinator import EducartableConfigEntry, EducartableCoordinator
 from .entity import EducartableEntity, EducartablePupilEntity
@@ -195,7 +195,7 @@ class LastUpdateSensor(EducartableEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.TIMESTAMP
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _unrecorded_attributes = frozenset({"account", "children", "panel_tabs", "hide_header"})
+    _unrecorded_attributes = frozenset({"account", "children", "panel_tabs", "hide_header", "phone_header"})
 
     def __init__(self, coordinator: EducartableCoordinator) -> None:
         super().__init__(coordinator, "last_update")
@@ -214,4 +214,5 @@ class LastUpdateSensor(EducartableEntity, SensorEntity):
             "children": data.pupils,
             "panel_tabs": panel_tabs(options),
             "hide_header": hide_header(options),
+            "phone_header": phone_header(options),
         }
