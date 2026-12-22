@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a nursery school playground: the coloured school, the slide, a tree and a ball, day and night.
+- What is waiting is larger: the envelope with the number of messages to sign, the sheet and its pen, now with the number of homework, or the ticked sheet. When the portal cannot be reached, the picture turns grey under a crossed out cloud.
+- During the school holidays a suitcase waits with a decorated fir tree, a snowman, tulips, a parasol, a pumpkin, or bunting and balloons on a public holiday; what is waiting stays shown over it.
+- The picture fades in right of the text, whatever the length of the title and the width of the card; the panel shows it too, on the tall phone header as well.
+
 ## 1.9.0 - 2026-12-22
 
 ### Features

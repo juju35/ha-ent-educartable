@@ -183,7 +183,7 @@ test('news rows say what they are: event, parent meeting or news', () => {
 test('the header picture: the liaison book to sign first, then the homework, else all done', () => {
   const all = { show_homework: true, show_words: true };
   const data = (words, homework) => ({ words, homework, stale: [], unavailable: false });
-  assert.deepEqual(JSON.parse(JSON.stringify(E.educartableHeaderState(data([{ signed: false }], [{ done: false }]), all))), { kind: 'msg', status: 'active', unread: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(E.educartableHeaderState(data([{ signed: false }], [{ done: false }]), all))), { kind: 'msg', status: 'active', unread: 1, todo: 1 });
   assert.equal(E.educartableHeaderState(data([{ signed: true }], [{ done: false }]), all).kind, 'hw');
   assert.equal(E.educartableHeaderState(data([], [{ done: true }]), all).kind, 'done');
   assert.equal(E.educartableHeaderState(data([{ signed: false }], []), { show_words: false, show_homework: true }).kind, 'done');
@@ -557,12 +557,13 @@ test('show_read_words lists the read, signed and sent liaison book messages afte
 });
 
 test('a school closure changes the picture and joins the subtitle, what is waiting stays', () => {
-  const calm = E.educartableSceneSvg({ kind: 'done', unread: 0, closure: 'christmas' }, false, 1, 0);
-  assert.match(calm, /var\(--cl-snow/);
-  assert.doesNotMatch(calm, /1bag/, 'no schoolbag');
-  const waiting = E.educartableSceneSvg({ kind: 'msg', unread: 3, closure: 'christmas' }, false, 1, 2);
+  const calm = E.educartableSceneSvg({ kind: 'done', unread: 0, closure: 'christmas' }, false);
+  assert.match(calm, /class="cl-snow"/);
+  assert.match(calm, /class="cl-bag"/, 'a suitcase');
+  const waiting = E.educartableSceneSvg({ kind: 'msg', unread: 3, closure: 'christmas' }, false);
   assert.match(waiting, /class="eo-bob"[\s\S]*>3<\/text>/);
-  assert.match(E.educartableSceneSvg({ kind: 'done', unread: 0 }, false, 1, 0), /1bag/);
+  assert.doesNotMatch(E.educartableSceneSvg({ kind: 'done', unread: 0 }, false), /cl-bag/, 'no suitcase on a school day');
+  assert.match(E.educartableSceneSvg({ kind: 'off', unread: 0 }, true), /class="eo-off"/, 'unreachable: grey');
   const closure = { text: 'Vacances <Noël>', full: 'Jour férié · Noël · Vacances <Noël>' };
   assert.equal(E.educartableSubHtml('Alex', closure, E.educartableEsc),
     '<div class="sub closed" title="Alex · Jour férié · Noël · Vacances &lt;Noël&gt;"><span class="who">Alex ·</span><span> Vacances &lt;Noël&gt;</span></div>');

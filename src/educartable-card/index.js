@@ -7,6 +7,7 @@ import "./i18n/strings.js";
 import "./i18n-helpers.js";
 import "./helpers.js";
 import "./closure-scene.js";
+import "./school-room.js";
 import "./illustrated-header.js";
 import "./card.js";
 import "./mini-card.js";

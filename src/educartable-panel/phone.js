@@ -48,5 +48,5 @@ export const EDUCARTABLE_PHONE_CSS = `
 :host([ph-tall]) .banner { height: calc(118px + var(--ph-t,0px)); }
 :host([ph-tall]) .banner .htext { bottom: 48px; }
 :host([ph-tall]) .banner .hbtns { top: calc(var(--ph-t,0px) + 18px); }
-:host([ph-tall]) .banner .eo-scene { display: block; right: calc(8px + var(--ph-r,0px)); width: 145px; height: 58px; }
+:host([ph-tall]) .banner .eo-scene { display: block; right: 0; width: 167px; height: 58px; --sf2: 0px; }
 `;

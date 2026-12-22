@@ -349,8 +349,7 @@ export class EducartablePanel extends HTMLElement {
     banner.classList.toggle('night', night);
     var on = (tab) => shown.indexOf(tab) !== -1;
     var st = B ? B.state(data, { show_homework: on('homework'), show_words: on('words') }) : { status: 'idle', kind: 'done', unread: 0 };
-    this._uid = this._uid || 'p' + Math.floor(Math.random() * 1e6);
-    banner.querySelector('.scene').innerHTML = B ? B.scene({ ...st, closure: this._closure?.scene }, night, this._uid, false) : '';
+    banner.querySelector('.scene').innerHTML = B ? B.scene({ ...st, closure: this._closure?.scene }, night) : '';
     var title = t.default_title;
     var updated = data?.updated ? E.format(t.last_update, { time: this._time(data.updated) }) : '';
     var who = data ? data.children.map((ch) => ch.first_name).filter(Boolean).join(' · ') : '';
@@ -1301,7 +1300,7 @@ export class EducartablePanel extends HTMLElement {
       '.banner { margin: 0; --eo-scene-w: min(260px, 38%); --eo-btns: 0px; }',
       '.banner:has(.hbtns .hbtn) { --eo-btns: 54px; }',
       '.banner:has(.hbtns .hbtn + .hbtn) { --eo-btns: 94px; }',
-      '.banner .eo-scene { right: var(--eo-btns); }',
+      '.banner .eo-scene { right: var(--eo-btns); } .banner:has(.hbtns .hbtn) .eo-scene { --sf2: 26px; }',
       '.scene { display: contents; }',
       '.htext { left: 8px; right: calc(var(--eo-scene-w) + var(--eo-btns) + 16px); top: 0; gap: 8px; }',
       '.hinfo { display: flex; align-items: center; gap: 16px; min-width: 0; }',
