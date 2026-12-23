@@ -1092,3 +1092,13 @@ async def test_translation_offered_as_the_portal_app_does(hass: HomeAssistant, a
     assert not by_id["t1"]["translatable"]
     assert by_id["t2"]["translatable"] and by_id["t2"]["author_lang"] == "fr"
     assert not by_id["t3"]["translatable"]
+
+
+async def test_a_file_too_large_is_refused(hass: HomeAssistant, api, hass_client, monkeypatch) -> None:
+    monkeypatch.setattr("custom_components.educartable.MAX_FILE_BYTES", 10)
+    entry = await _setup(hass)
+    client = await hass_client()
+    for body, status in ((b"0123456789", 200), (b"0123456789+", 400)):
+        form = aiohttp.FormData()
+        form.add_field("file", body, filename="note.txt", content_type="text/plain")
+        assert (await client.post(f"/api/educartable/upload/{entry.entry_id}", data=form)).status == status

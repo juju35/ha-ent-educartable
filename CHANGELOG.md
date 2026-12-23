@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- A file over 40 MB sent from the panel is refused as soon as the limit is passed, not once received.
+
 ## 1.11.0 - 2026-12-22
 
 ### Features
