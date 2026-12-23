@@ -344,7 +344,7 @@ python scripts/screenshots.py   # renders the card, mini card and panel stills a
 
 1. Bump the version in `custom_components/educartable/manifest.json` and `EDUCARTABLE_CARD_VERSION` in `src/educartable-card/card-picker.js`
 2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-ent-educartable/blob/main/CHANGELOG.md)
-3. Merge to `main` with a `feat` or `fix` title: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
