@@ -612,9 +612,11 @@ class EducartableUploadView(HomeAssistantView):
             while (part := await reader.next()) is not None:
                 if getattr(part, "name", None) != "file" or len(files) >= MAX_FILES:
                     continue
-                body = await part.read(decode=False)
-                if len(body) > MAX_FILE_BYTES:
-                    raise EducartableError(f"{part.filename} is larger than 40 MB")
+                body = bytearray()
+                while chunk := await part.read_chunk(1 << 16):
+                    body.extend(chunk)
+                    if len(body) > MAX_FILE_BYTES:
+                        raise EducartableError(f"{part.filename} is larger than 40 MB")
                 files.append({"id": self._store.add(user.id, part.filename or "file", bytes(body)), "size": len(body)})
         except EducartableError as err:
             return web.Response(status=HTTPStatus.BAD_REQUEST, text=str(err))
