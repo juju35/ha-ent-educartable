@@ -569,3 +569,18 @@ test('a school closure changes the picture and joins the subtitle, what is waiti
     '<div class="sub closed" title="Alex · Jour férié · Noël · Vacances &lt;Noël&gt;"><span class="who">Alex ·</span><span> Vacances &lt;Noël&gt;</span></div>');
   assert.equal(E.educartableSubHtml('Alex', null, E.educartableEsc), '<div class="sub">Alex</div>');
 });
+
+test("the card is drawn again when Home Assistant switches between light and dark", () => {
+  const entities = {};
+  for (const id of Object.keys(states).filter((k) => k.startsWith('sensor.edu_'))) entities[id] = { platform: 'educartable' };
+  const card = Object.create(E.EducartableCard.prototype);
+  card._config = {};
+  let renders = 0;
+  card._render = () => renders++;
+  const hass = (darkMode) => ({ states, entities, themes: { darkMode } });
+  card.hass = hass(false);
+  card.hass = hass(false);
+  assert.equal(renders, 1);
+  card.hass = hass(true);
+  assert.equal(renders, 2);
+});

@@ -97,10 +97,12 @@ export class EducartableCard extends HTMLElement {
     schoolNotice(this);
     var data = educartableData(hass, this._config?.config_entry_id);
     var key = data ? data.states : null;
-    // Only redraw when one of the account's sensors, or the school closure, changed.
-    var changed = first || closure !== this._closure || educartableChanged(key, this._lastKey);
+    var night = educartableIsNight(hass, this._config || {});
+    // Only redraw when one of the account's sensors, the school closure or the day / night picture changed.
+    var changed = first || night !== this._lastNight || closure !== this._closure || educartableChanged(key, this._lastKey);
     if (changed) {
       this._lastKey = key;
+      this._lastNight = night;
       // A new successful update clears the error shown since the one before.
       if (this._error && data?.updated && data.updated !== this._errorAt) this._error = '';
       this._render();
