@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11.2 - 2026-12-24
+
+### Fixes
+- **Card and panel**: the illustrated header follows a switch between the light and dark modes at once, without reloading the page.
+
 ## 1.11.1 - 2026-12-24
 
 ### Fixes
