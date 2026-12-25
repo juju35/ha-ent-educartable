@@ -1,5 +1,6 @@
 // EducartableI18n — "el"; a missing key falls back to English.
 export default {
+  open_panel: "Άνοιγμα πίνακα",
   no_entity: "Δεν βρέθηκαν αισθητήρες Educartable. Προσθέστε την ενσωμάτωση Educartable ή ορίστε «config_entry_id».",
   unavailable: "Το Educartable δεν είναι διαθέσιμο. Το περιεχόμενο θα εμφανιστεί μετά την επόμενη επιτυχή ενημέρωση.",
   up_to_date: "Ενημερωμένο",

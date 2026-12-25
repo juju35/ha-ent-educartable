@@ -1,5 +1,6 @@
 // EducartableI18n — "fr"; a missing key falls back to English.
 export default {
+  open_panel: "Ouvrir le panneau",
   default_title: 'Educartable',
   no_entity: 'Capteurs Educartable introuvables. Ajoutez l\'intégration Educartable ou renseignez « config_entry_id ».',
   unavailable: 'Educartable est indisponible. Son contenu s\'affichera après la prochaine mise à jour réussie.',

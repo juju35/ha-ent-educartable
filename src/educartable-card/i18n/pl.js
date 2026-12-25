@@ -1,5 +1,6 @@
 // EducartableI18n — "pl"; a missing key falls back to English.
 export default {
+  open_panel: "Otwórz panel",
   no_entity: "Nie znaleziono czujników Educartable. Dodaj integrację Educartable lub ustaw „config_entry_id”.",
   unavailable: "Educartable jest niedostępny. Treść pojawi się po następnej udanej aktualizacji.",
   up_to_date: "Aktualne",

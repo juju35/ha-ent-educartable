@@ -1,5 +1,6 @@
 // EducartableI18n — "hu"; a missing key falls back to English.
 export default {
+  open_panel: "Panel megnyitása",
   no_entity: "Az Educartable érzékelők nem találhatók. Add hozzá az Educartable integrációt, vagy add meg a „config_entry_id” értéket.",
   unavailable: "Az Educartable nem érhető el. A tartalom a következő sikeres frissítés után jelenik meg.",
   up_to_date: "Naprakész",

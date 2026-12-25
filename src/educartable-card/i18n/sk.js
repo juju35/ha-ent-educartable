@@ -1,5 +1,6 @@
 // EducartableI18n — "sk"; a missing key falls back to English.
 export default {
+  open_panel: "Otvoriť panel",
   no_entity: "Senzory Educartable sa nenašli. Pridajte integráciu Educartable alebo nastavte „config_entry_id“.",
   unavailable: "Educartable nie je dostupný. Obsah sa zobrazí po ďalšej úspešnej aktualizácii.",
   up_to_date: "Aktuálne",

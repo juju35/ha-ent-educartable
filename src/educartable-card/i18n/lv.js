@@ -1,5 +1,6 @@
 // EducartableI18n — "lv"; a missing key falls back to English.
 export default {
+  open_panel: "Atvērt paneli",
   no_entity: "Educartable sensori nav atrasti. Pievienojiet Educartable integrāciju vai iestatiet “config_entry_id”.",
   unavailable: "Educartable nav pieejams. Saturs parādīsies pēc nākamās veiksmīgās atjaunināšanas.",
   up_to_date: "Atjaunināts",

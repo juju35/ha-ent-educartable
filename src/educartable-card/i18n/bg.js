@@ -1,5 +1,6 @@
 // EducartableI18n — "bg"; a missing key falls back to English.
 export default {
+  open_panel: "Отвори панела",
   no_entity: "Сензорите на Educartable не са намерени. Добавете интеграцията Educartable или задайте „config_entry_id“.",
   unavailable: "Educartable не е достъпен. Съдържанието ще се покаже след следващото успешно обновяване.",
   up_to_date: "Актуално",
