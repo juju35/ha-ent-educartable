@@ -115,7 +115,9 @@ export var EDUCARTABLE_BANNER_STYLES = [
   '.night .hbtns .hbtn, .night .hbtns .detail { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }',
   '.hbtns .hbtn:hover, .hbtns .detail:hover { background: rgba(255,255,255,.75); color: #33506b; }',
   '.night .hbtns .hbtn:hover, .night .hbtns .detail:hover { background: rgba(255,255,255,.22); color: #fff; }',
-  // Four buttons (the expanded mini card): the text stops before them.
+  // Two buttons or more: the text stops before them; from three, on a narrow card, the title takes the icon's room.
+  '.banner:has(.hbtns > :nth-child(2)) .htext { right: max(calc(var(--eo-scene-w) * .55), 65px); }',
+  '.banner:has(.hbtns > :nth-child(3)) .htext { right: max(calc(var(--eo-scene-w) * .55), 93px); }',
   '.banner:has(.hbtns > :nth-child(4)) .htext { right: 121px; }',
   '.eo-pen { animation: eo-write 1s ease-in-out infinite; }',
   '.eo-bob { animation: eo-write 2s ease-in-out infinite; }',
@@ -123,6 +125,7 @@ export var EDUCARTABLE_BANNER_STYLES = [
   '@keyframes eo-write { 50% { transform: translateY(3px); } }',
   '@keyframes eo-blink { 50% { opacity: .55; } }',
   '@container (max-width: 320px) { .banner .logo { display: grid; } .eo-scene { width: 172px; height: 60px; } }',
+  '@container (max-width: 240px) { .banner:has(.hbtns > :nth-child(3)) .logo { display: none; } }',
   '@container (max-width: 220px) { .eo-scene { display: none; } .htext { right: 36px; } }',
   '@media (prefers-reduced-motion: reduce) { .eo-pen, .eo-bob, .eo-dot { animation: none; } }',
 ].join('\n');
