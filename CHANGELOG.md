@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.12.0 - 2026-12-25
 
 ### Features
 - **Cards**: a round button at the top right of the header opens the panel, on the card's account. The button to the Educartable website now has a globe icon.
+
+### Fixes
+- **Card and panel**: the pictures of the messages opened no longer pile up in the browser's memory until the page is reloaded: the last 20 are kept, the older ones are freed and fetched again when shown.
 
 ## 1.11.2 - 2026-12-24
 

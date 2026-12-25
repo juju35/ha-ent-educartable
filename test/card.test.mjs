@@ -22,7 +22,7 @@ const context = {
   URLSearchParams,
 };
 vm.createContext(context);
-vm.runInContext(`${source}\nthis.e = { educartableSceneSvg, educartableSubHtml, educartableEsc, educartableLang, educartableLocale, educartableT, educartableData, educartableChanged, educartableDay, educartableDue, educartableSortedHomework, educartableWordRow, educartableHomeworkRow, educartableNewsRow, educartableFiles, educartableCanAct, educartableSign, educartableSetDone, educartableDocumentRow, educartableFileUrl, educartableAnswerSurvey, educartableBook, educartableReply, educartableWrite, educartableSignDocument, educartableActivityRow, educartableLinks, educartableLike, educartableReadNotifications, educartableDeleteComment, educartableUpload, educartableTranslate, educartableTime, educartableSetTimeFormat, educartableHeaderState, EducartableI18n, EducartableCard };`, context);
+vm.runInContext(`${source}\nthis.e = { educartableFileBlob, educartableTrimBlobs, educartableBlobs, educartableSceneSvg, educartableSubHtml, educartableEsc, educartableLang, educartableLocale, educartableT, educartableData, educartableChanged, educartableDay, educartableDue, educartableSortedHomework, educartableWordRow, educartableHomeworkRow, educartableNewsRow, educartableFiles, educartableCanAct, educartableSign, educartableSetDone, educartableDocumentRow, educartableFileUrl, educartableAnswerSurvey, educartableBook, educartableReply, educartableWrite, educartableSignDocument, educartableActivityRow, educartableLinks, educartableLike, educartableReadNotifications, educartableDeleteComment, educartableUpload, educartableTranslate, educartableTime, educartableSetTimeFormat, educartableHeaderState, EducartableI18n, EducartableCard };`, context);
 const E = context.e;
 
 const sensor = (id, state, attrs) => ({ entity_id: id, state: String(state), attributes: { config_entry_id: 'abc', ...attrs } });
@@ -596,4 +596,25 @@ test("the header's button opens the panel, on the card's account when there are 
   assert.equal(open(undefined, ['abc']), '');
   assert.match(open({ 'educartable': {} }, ['abc']), /href="\/educartable" aria-label="Open the panel" title="Open the panel"/);
   assert.match(open({ 'educartable': {} }, ['abc', 'def']), /href="\/educartable\?entry=abc"/);
+});
+
+test('files shown: the last 20 are kept, the older ones freed, never one still drawn', async () => {
+  const freed = [];
+  let made = 0;
+  context.URL = { createObjectURL: () => `blob:${made++}`, revokeObjectURL: (url) => freed.push(url) };
+  context.fetch = async () => ({ ok: true, blob: async () => ({ type: 'image/png' }) });
+  const hass = { callWS: async () => ({ path: '/signed' }) };
+  const drawn = (...ids) => ({ querySelectorAll: () => ids.map((id) => ({ getAttribute: (n) => (n === 'data-media' ? id : null) })) });
+  const show = (i) => E.educartableFileBlob(hass, 'abc', { id: `f${i}` });
+  for (let i = 0; i < 22; i++) await show(i);
+  // The first one used again: no longer the oldest, and not fetched twice
+  assert.equal(await show(0), 'blob:0');
+  assert.equal(made, 22);
+  E.educartableTrimBlobs(drawn('f1'), 'abc');
+  assert.deepEqual(freed, ['blob:2']);
+  E.educartableTrimBlobs(drawn(), 'abc');
+  assert.deepEqual(freed, ['blob:2', 'blob:1']);
+  assert.equal(Object.keys(E.educartableBlobs).length, 20);
+  // Freed, then shown again: fetched again
+  assert.equal(await show(2), 'blob:22');
 });
