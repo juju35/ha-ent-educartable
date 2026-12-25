@@ -298,6 +298,28 @@ export function educartableSignDocument(hass, entryId, id, name) {
 export var educartableSigned = {};
 export var EDUCARTABLE_SIGN_REUSE = 50 * 60 * 1000;
 export var educartableBlobs = {};
+export var EDUCARTABLE_BLOBS_KEPT = 20;
+
+// The blob of a file, now the most recently used one (the keys stay in the order of use).
+export function educartableUseBlob(key) {
+  var entry = educartableBlobs[key];
+  if (entry) {
+    delete educartableBlobs[key];
+    educartableBlobs[key] = entry;
+  }
+  return entry;
+}
+
+// Frees the files used the longest ago past EDUCARTABLE_BLOBS_KEPT, never one drawn in `root`: a blob: URL keeps its whole file
+// in the browser's memory until it is revoked. A freed file shown again is fetched again.
+export function educartableTrimBlobs(root, entryId) {
+  var shown = new Set([...root.querySelectorAll('img[data-media]')].map((el) => entryId + ' ' + el.getAttribute('data-media')));
+  var keys = Object.keys(educartableBlobs).filter((key) => educartableBlobs[key].url);
+  keys.slice(0, Math.max(0, keys.length - EDUCARTABLE_BLOBS_KEPT)).filter((key) => !shown.has(key)).forEach((key) => {
+    URL.revokeObjectURL(educartableBlobs[key].url);
+    delete educartableBlobs[key];
+  });
+}
 
 // A media of a message ({id, name}) or a livret document's PDF ({document, name}).
 export function educartableFileUrl(hass, entryId, media) {
@@ -317,7 +339,7 @@ export function educartableFileUrl(hass, entryId, media) {
 
 export function educartableFileBlob(hass, entryId, media) {
   var key = entryId + ' ' + media.id;
-  if (educartableBlobs[key]) return educartableBlobs[key].promise;
+  if (educartableBlobs[key]) return educartableUseBlob(key).promise;
   var entry = { url: '' };
   entry.promise = educartableFileUrl(hass, entryId, media)
     .then((url) => fetch(url, { credentials: 'same-origin' }))
@@ -360,7 +382,7 @@ export function educartableFiles(medias, t, entryId, canAct) {
   var attrs = (m) => ' data-media="' + educartableEsc(m.id) + '" data-name="' + educartableEsc(m.name) + '"';
   var images = canAct ? medias.filter(educartableIsImage) : [];
   var others = medias.filter((m) => images.indexOf(m) === -1);
-  var blob = (m) => educartableBlobs[entryId + ' ' + m.id]?.url || '';
+  var blob = (m) => educartableUseBlob(entryId + ' ' + m.id)?.url || '';
   return '<div class="atts" role="group" aria-label="' + educartableEsc(t.attachments) + '">' +
     (images.length ? '<div class="att-images">' + images.map((m) =>
       '<button class="att-img" data-action="file"' + attrs(m) + ' title="' + educartableEsc(m.name) + '"><img alt="' + educartableEsc(m.name) + '" data-src="1"' + attrs(m) + (blob(m) ? ' src="' + educartableEsc(blob(m)) + '"' : '') + '></button>').join('') + '</div>' : '') +
@@ -395,6 +417,7 @@ export function educartableHydrate(root, hass, entryId) {
     educartableFileBlob(hass, entryId, { id: img.getAttribute('data-media'), name: img.getAttribute('data-name') })
       .then((url) => {
         if (!img.getAttribute('src')) img.setAttribute('src', url);
+        educartableTrimBlobs(root, entryId);
       })
       .catch(() => img.closest('.att-img')?.classList.add('broken'));
   });
