@@ -158,6 +158,8 @@ With two children or more, each row says whose it is. Click a row with a chevron
 
 **Sign** opens a confirmation at the top of the card with the signer's name, as the portal asks for it (prefilled with the account's name): a signature cannot be undone. **Mark as read** answers a message that asks to be read. The box of a homework that asks to be done ticks it for that child. These actions and the attachments use the parent's account, so they are reserved to administrators: other users see the state (to sign, to read, done) without the buttons.
 
+The round button at the top right of the header opens the panel, on the account of the card; the globe opens the Educartable website.
+
 ### Mini card
 
 A compact card for dashboards: homework to do, liaison book to sign and news. The button at the top right opens the full card in place; a click outside the card folds it back.

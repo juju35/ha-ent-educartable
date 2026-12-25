@@ -1,5 +1,6 @@
 // EducartableI18n — "ru"; a missing key falls back to English.
 export default {
+  open_panel: "Открыть панель",
   no_entity: "Датчики Educartable не найдены. Добавьте интеграцию Educartable или укажите «config_entry_id».",
   unavailable: "Educartable недоступен. Содержимое появится после следующего успешного обновления.",
   up_to_date: "Актуально",

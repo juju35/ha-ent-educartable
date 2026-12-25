@@ -284,13 +284,13 @@ export class EducartableCard extends HTMLElement {
       pill = '<span class="status ' + kind + '" title="' + educartableEsc(updated || text) + '" aria-label="' + educartableEsc(text) + '"><span class="dot"></span><span class="status-text">' + educartableEsc(text) + '</span></span>';
     }
     var titles = (s) => '<div class="titles"><div class="title-row"><div class="name">' + educartableEsc(title) + '</div>' + pill + '</div>' + s + '</div>';
-    var buttons = '';
+    var buttons = this._openPanel(t);
     if (data && !this._compact()) {
       if (c.show_refresh) {
         buttons += '<button class="hbtn refresh-btn' + (this._refreshing ? ' spinning' : '') + '" data-action="refresh" aria-label="' + educartableEsc(t.refresh) + '" title="' + educartableEsc(t.refresh) + '"><ha-icon icon="mdi:refresh"></ha-icon></button>';
       }
       if (data.url) {
-        buttons += '<button class="hbtn" data-action="open" aria-label="' + educartableEsc(t.open_ent) + '" title="' + educartableEsc(t.open_ent) + '"><ha-icon icon="mdi:open-in-new"></ha-icon></button>';
+        buttons += '<button class="hbtn" data-action="open" aria-label="' + educartableEsc(t.open_ent) + '" title="' + educartableEsc(t.open_ent) + '"><ha-icon icon="mdi:web"></ha-icon></button>';
       }
     }
     var sub = this._error
@@ -392,6 +392,15 @@ export class EducartableCard extends HTMLElement {
       html += this._section('news', t.section_news, news.shown.map((n) => educartableNewsRow(n, t, locale, opts)), t.no_news, more(news.rest));
     }
     return html;
+  }
+
+  // The header's round button that opens the panel (on this card's account when there are several); nothing without the
+  // panel.
+  _openPanel(t) {
+    if (!this._hass?.panels?.[EDUCARTABLE_PANEL_PATH]) return '';
+    var several = this._data && Object.keys(educartableAccounts(this._hass)).length > 1;
+    var href = `/${EDUCARTABLE_PANEL_PATH}${several ? `?${new URLSearchParams({ entry: this._data.entryId })}` : ''}`;
+    return '<a class="hbtn open-panel" href="' + educartableEsc(href) + '" aria-label="' + educartableEsc(t.open_panel) + '" title="' + educartableEsc(t.open_panel) + '"><ha-icon icon="mdi:open-in-new"></ha-icon></a>';
   }
 
   // A count opens the panel on its tab; without the panel, the card scrolls to the section (the mini card opens).
@@ -571,6 +580,8 @@ export class EducartableCard extends HTMLElement {
       educartableItemStyles(A),
       ':host([mini])::before { grid-template-columns: minmax(0, 260px); }',
       '.header { position: relative; }',
+      // The other buttons on the detail button's line.
+      '.header:has(> .detail) > .buttons { align-self: flex-start; margin-top: -9px; }',
       '.header:has(> .detail) { padding-right: 34px; }',
       '.detail { all: unset; position: absolute; z-index: 2; top: 5px; right: 5px; cursor: pointer; width: 24px; height: 24px; border-radius: 50%;' +
         ' display: grid; place-items: center; color: var(--secondary-text-color); --mdc-icon-size: 16px; box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.3)); }',

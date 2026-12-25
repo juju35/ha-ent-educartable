@@ -115,6 +115,8 @@ export var EDUCARTABLE_BANNER_STYLES = [
   '.night .hbtns .hbtn, .night .hbtns .detail { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }',
   '.hbtns .hbtn:hover, .hbtns .detail:hover { background: rgba(255,255,255,.75); color: #33506b; }',
   '.night .hbtns .hbtn:hover, .night .hbtns .detail:hover { background: rgba(255,255,255,.22); color: #fff; }',
+  // Four buttons (the expanded mini card): the text stops before them.
+  '.banner:has(.hbtns > :nth-child(4)) .htext { right: 121px; }',
   '.eo-pen { animation: eo-write 1s ease-in-out infinite; }',
   '.eo-bob { animation: eo-write 2s ease-in-out infinite; }',
   '.eo-dot { animation: eo-blink 1.6s ease-in-out infinite; }',

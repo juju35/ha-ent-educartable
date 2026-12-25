@@ -1,5 +1,6 @@
 // EducartableI18n — "en" (the source every other language follows).
 export default {
+  open_panel: "Open the panel",
   default_title: 'Educartable',
   no_entity: 'Educartable sensors not found. Add the Educartable integration or set "config_entry_id".',
   unavailable: 'Educartable is unavailable. Its content will show up after the next successful update.',

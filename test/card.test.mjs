@@ -19,6 +19,7 @@ const context = {
   Date,
   Intl,
   FormData,
+  URLSearchParams,
 };
 vm.createContext(context);
 vm.runInContext(`${source}\nthis.e = { educartableSceneSvg, educartableSubHtml, educartableEsc, educartableLang, educartableLocale, educartableT, educartableData, educartableChanged, educartableDay, educartableDue, educartableSortedHomework, educartableWordRow, educartableHomeworkRow, educartableNewsRow, educartableFiles, educartableCanAct, educartableSign, educartableSetDone, educartableDocumentRow, educartableFileUrl, educartableAnswerSurvey, educartableBook, educartableReply, educartableWrite, educartableSignDocument, educartableActivityRow, educartableLinks, educartableLike, educartableReadNotifications, educartableDeleteComment, educartableUpload, educartableTranslate, educartableTime, educartableSetTimeFormat, educartableHeaderState, EducartableI18n, EducartableCard };`, context);
@@ -583,4 +584,16 @@ test("the card is drawn again when Home Assistant switches between light and dar
   assert.equal(renders, 1);
   card.hass = hass(true);
   assert.equal(renders, 2);
+});
+
+test("the header's button opens the panel, on the card's account when there are several", () => {
+  const open = (panels, accounts) => {
+    const card = Object.create(E.EducartableCard.prototype);
+    card._hass = { language: 'en', panels, states: Object.fromEntries(accounts.map((id) => [`sensor.${id}`, { entity_id: `sensor.${id}`, state: '0', attributes: { config_entry_id: id, children: [] } }])) };
+    card._data = { entryId: 'abc' };
+    return card._openPanel({ open_panel: 'Open the panel' });
+  };
+  assert.equal(open(undefined, ['abc']), '');
+  assert.match(open({ 'educartable': {} }, ['abc']), /href="\/educartable" aria-label="Open the panel" title="Open the panel"/);
+  assert.match(open({ 'educartable': {} }, ['abc', 'def']), /href="\/educartable\?entry=abc"/);
 });

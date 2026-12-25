@@ -1,5 +1,6 @@
 // EducartableI18n — "nl"; a missing key falls back to English.
 export default {
+  open_panel: "Paneel openen",
   no_entity: "Educartable-sensoren niet gevonden. Voeg de Educartable-integratie toe of vul \"config_entry_id\" in.",
   unavailable: "Educartable is niet beschikbaar. De inhoud verschijnt na de volgende geslaagde update.",
   up_to_date: "Bijgewerkt",
