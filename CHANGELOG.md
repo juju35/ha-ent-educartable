@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0 - 2026-12-25
 
 ### Features
 - **Cards**: a round button at the top right of the header opens the panel, on the card's account. The button to the Educartable website now has a globe icon.
