@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.2 - 2026-12-30
 
 ### Fixes
 - **Panel**: when new data comes in, only what changed is drawn again: a button keeps its focus, and the settings being edited are left alone
