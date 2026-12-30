@@ -2,7 +2,7 @@
 // file was loading and not attached to the page then: Home Assistant builds a view's cards and gives them
 // `hass` before it attaches them. A file that fails to load is fetched again.
 import assert from "node:assert/strict";
-import { mkdtempSync, renameSync, rmSync } from "node:fs";
+import { mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { after, test } from "node:test";
 import { pathToFileURL } from "node:url";
@@ -157,4 +157,15 @@ test("a language file that keeps failing is given up after a few tries, with a g
   }
   assert.deepEqual(delays, [1000, 2000, 4000, 8000, 16000]);
   assert.equal(card.text, "Hello");
+});
+
+test("a module finds its language file by its own address, however many files the page has loaded", async () => {
+  const dir = mkdtempSync(`${tmpdir()}/i18n-module-`);
+  dirs.push(dir);
+  const table = 'const T = { en: { hi: "Hello" }, fr: { hi: "Bonjour" }, de: { hi: "Hallo" }, es: { hi: "Hola" }, it: { hi: "Ciao" } };';
+  const { code } = splitI18n(table, { stem: "some-module", version: "1.0.0", outDir: dir, module: true });
+  writeFileSync(`${dir}/some-module.mjs`, `${code}\nexport const ns = __i18n_some_module;\nexport const hi = () => T.fr.hi;\n`);
+  const { ns, hi } = await import(pathToFileURL(`${dir}/some-module.mjs`).href);
+  await ns.load("fr");
+  assert.equal(hi(), "Bonjour");
 });

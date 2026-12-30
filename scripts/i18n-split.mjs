@@ -143,7 +143,7 @@ const COMPOSE = `(tables, own, spreads, data, lang, n) => {
     Object.assign(t[lang], ...(spreads[n] || []).map((m) => tables[m]?.[lang] || {}), data[lang]?.[n] || {}, own[n]?.[lang] || {});
   }`;
 
-const prelude = ({ ns, stem, version, langs, spreads, names }) => `// ── Translations loaded on demand (scripts/i18n-split.mjs) ──
+const prelude = ({ ns, stem, version, langs, spreads, names, module }) => `// ── Translations loaded on demand (scripts/i18n-split.mjs) ──
 // English is inline; every other language is in ${stem}.i18n.<lang>.js next to this file, fetched when needed.
 var ${ns} = (() => {
   const LANGS = new Set(${JSON.stringify(langs)});
@@ -152,7 +152,7 @@ var ${ns} = (() => {
   const data = {};
   const loads = {};
   const tags = new Set();
-  let base;
+  let base${module ? " = import.meta.url" : ""};
   const baseUrl = () => {
     if (base !== undefined) return base;
     base = null;
@@ -340,8 +340,10 @@ const ownText = (code, part) => `{ ${part.own.map((p) => code.slice(p.start, p.e
 /**
  * Splits `code` (a built bundle). Writes `<outDir>/<stem>.i18n.<lang>.js` and returns the new bundle code
  * with `{ code, langs, tables, kept }`. Throws when a split table does not rebuild to the original one.
+ * `module`: the file is always loaded as a module, so it knows its own address. Without it, the address is looked for
+ * among the resources of the page, a list the browser stops filling at 250: past it, English would stay.
  */
-export function splitI18n(code, { stem, version, outDir, aliases = [] }) {
+export function splitI18n(code, { stem, version, outDir, aliases = [], module = false }) {
   // One global name per bundle: a bundle injected as a classic script shares the page's global scope.
   const ns = `__i18n_${stem.replace(/[^\w$]/g, "_")}`;
   const tables = findTables(parseScript(code));
@@ -368,7 +370,7 @@ export function splitI18n(code, { stem, version, outDir, aliases = [] }) {
   // The bundle's customElements.define calls go through the proxy that records the element names.
   out = out.replace(/(^|[^.\w$])customElements\.define\(/g, `$1${ns}.customElements.define(`);
   const header = out.match(/^\/\*![\s\S]*?\*\/\n/)?.[0] ?? "";
-  out = header + prelude({ ns, stem, version, langs, spreads, names: [stem, ...aliases] }) + out.slice(header.length);
+  out = header + prelude({ ns, stem, version, langs, spreads, names: [stem, ...aliases], module }) + out.slice(header.length);
   for (const lang of langs) {
     const body = `// ${stem} ${version}: "${lang}" translations, loaded by ${stem}.js when needed.\nexport default {\n${files[lang].join(",\n")}\n};\n`;
     writeFileSync(`${outDir}/${stem}.i18n.${lang}.js`, body);
@@ -440,12 +442,12 @@ function selfCheck({ code, out, split, byName, spreads, langs, outDir, stem, ns 
  * Splits the built `dist/<main>.js` in place, removing language files of an earlier build first. Each alias
  * (a legacy file name shipping the same bundle) gets the split bundle too, and finds the language files the same way.
  */
-export function splitDist(distDir, main, { version, aliases = [] }) {
+export function splitDist(distDir, main, { version, aliases = [], module = false }) {
   for (const f of readdirSync(distDir)) if (/\.i18n\.[\w-]+\.js$/.test(f)) rmSync(`${distDir}/${f}`);
   const stem = main.replace(/\.js$/, "");
   const code = readFileSync(`${distDir}/${main}`, "utf8");
   const sameAliases = aliases.filter((a) => readFileSync(`${distDir}/${a}`, "utf8") === code);
-  const r = splitI18n(code, { stem, version, outDir: distDir, aliases: sameAliases.map((a) => a.replace(/\.js$/, "")) });
+  const r = splitI18n(code, { stem, version, outDir: distDir, aliases: sameAliases.map((a) => a.replace(/\.js$/, "")), module });
   writeFileSync(`${distDir}/${main}`, r.code);
   for (const a of sameAliases) writeFileSync(`${distDir}/${a}`, r.code);
   const kb = (s) => `${(s.length / 1024).toFixed(1)} KB`;
