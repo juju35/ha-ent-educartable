@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.12.3 - 2026-12-30
+
+### Fixes
+- **Panel**: opened before any dashboard, on a page that has already loaded more than 250 files, the texts it shares with the card are shown in your language instead of staying in English
 
 ### Performance
-- The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
+- The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster.
 
 ## 1.12.2 - 2026-12-30
 

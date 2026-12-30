@@ -21,7 +21,7 @@ try {
     const stem = file.replace(/\.js$/, "");
     for (const f of readdirSync(dir)) if (f.startsWith(`${stem}.i18n.`)) rmSync(`${dir}/${f}`);
     const code = readFileSync(`${dir}/${file}`, "utf8");
-    const r = splitI18n(code, { stem, version, outDir: dir });
+    const r = splitI18n(code, { stem, version, outDir: dir, module: true });
     if (!r.tables) {
       console.log(`${file}: no translation table to split`);
       continue;
