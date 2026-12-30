@@ -9,4 +9,5 @@ import "./header-icons.js";
 import "./header-kit.js";
 import "./header-scenes.js";
 import "./header.js";
+import "./keep-drawn.js";
 import "./panel.js";
