@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.12.3 - 2026-12-30
 
 ### Fixes
 - On a page that has loaded many files, texts could stay in English: the language file is now found from the address of the file itself, instead of a list the browser stops filling at 250.
 
 ### Performance
-- The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster. Nothing else changes.
+- The JavaScript files of the release are minified: they are about a quarter smaller, so dashboards download and read them faster.
 
 ## 1.12.2 - 2026-12-30
 
