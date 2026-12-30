@@ -113,6 +113,7 @@ carries the new version, updated together in one commit:
   drawing starts from markup that is no longer there.
 - The release adds a `.gz` next to each JavaScript file: Home Assistant serves it in the file's place. Replacing a file of an
   installed release by hand means removing its `.gz` too.
+- The release minifies the frontend with `scripts/minify.mjs` (esbuild) before the zip; sources, tests and screenshots keep the readable files.
 
 ## Screenshots — do not edit or commit them by hand
 The Screenshots workflow (`scripts/screenshots.py`) regenerates them on the PR branch and commits them as the
