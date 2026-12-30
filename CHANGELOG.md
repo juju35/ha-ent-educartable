@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixes
+- **Panel**: when new data comes in, only what changed is drawn again: a button keeps its focus, and the settings being edited are left alone
+
 ### Performance
 - The panel opens faster the first time after an update, away from home above all: Home Assistant now sends the files of the integration compressed, 90 KB instead of 320 KB
 

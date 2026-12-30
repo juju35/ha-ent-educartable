@@ -131,6 +131,14 @@ jobs:
       - name: Build the frontend
         uses: ./.github/actions/build-frontend
 
+      # No package.json here: acorn again, as npm would remove it.
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock acorn@8.19.0 playwright@1.64.1
+
+      # The browser tests fail in CI without Chromium, rather than being skipped.
+      - name: Install Chromium for the browser tests
+        run: npx playwright install --with-deps chromium
+
       - name: Run card tests
         run: node --test test/*.test.mjs
 

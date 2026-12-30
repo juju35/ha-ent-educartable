@@ -280,35 +280,37 @@ export class EducartablePanel extends HTMLElement {
     else if (!bare && menu.parentElement === tabbar) this._root.querySelector('.htext').prepend(menu);
     this._shown = shown;
     if (shown.indexOf(this._tab) === -1) this._tab = 'home';
-    this._renderHeader(t, data, shown);
-    var hbtns = this._root.querySelector('.hbtns');
-    this._root.querySelector('.tb-side').innerHTML = (bare ? hbtns.innerHTML : '') + (ids.length > 1
+    // Drawn in place (keep-drawn.js): what shows the same keeps its focus, its scroll and its animations
+    var buttons = this._renderHeader(t, data, shown);
+    educartablePanelDraw(this._root.querySelector('.hbtns'), bare ? '' : buttons);
+    educartablePanelDraw(this._root.querySelector('.tb-side'), (bare ? buttons : '') + (ids.length > 1
       ? '<select class="account" aria-label="' + E.esc(t.account) + '">' +
         ids.map((id) => {
           var d = E.data(this._hass, id);
           var name = d.account.name || d.children.map((ch) => ch.first_name).filter(Boolean).join(' · ') || id;
           return '<option value="' + E.esc(id) + '"' + (id === (data?.entryId) ? ' selected' : '') + '>' + E.esc(name) + '</option>';
         }).join('') + '</select>'
-      : '');
-    if (bare) hbtns.innerHTML = '';
+      : ''));
     this._shownTabs = shown;
-    this._root.querySelector('.tabs').innerHTML = shown.map((tab) => {
+    educartablePanelDraw(this._root.querySelector('.tabs'), shown.map((tab) => {
       var count = data ? this._count(tab, data) : 0;
       var on = tab === this._tab;
       return '<button role="tab" class="tab' + (on ? ' on' : '') + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-tab="' + tab + '">' +
         E.esc(t[EDUCARTABLE_TAB_KEYS[tab]]) + (count ? ' <span class="badge">' + count + '</span>' : '') + '</button>';
-    }).join('');
+    }).join(''));
     var content = this._root.querySelector('.content');
+    var other = this._drawnTab !== this._tab;
+    this._drawnTab = this._tab;
     if (this._tab === 'settings') {
       this._renderSettings(content, t);
       return;
     }
     if (!data) {
-      content.innerHTML = '<div class="page"><div class="empty">' + E.esc(t.no_account) + '</div></div>';
+      educartablePanelDraw(content, '<div class="page"><div class="empty">' + E.esc(t.no_account) + '</div></div>', true);
       return;
     }
     if (data.unavailable) {
-      content.innerHTML = '<div class="page"><div class="empty">' + E.esc(t.unavailable) + '</div></div>';
+      educartablePanelDraw(content, '<div class="page"><div class="empty">' + E.esc(t.unavailable) + '</div></div>', true);
       return;
     }
     var html = { home: this._home, homework: this._homework, words: this._words, news: this._news, activities: this._activities, documents: this._documents }[this._tab].call(this, t, data);
@@ -318,11 +320,17 @@ export class EducartablePanel extends HTMLElement {
     var active = this._root.activeElement;
     var focus = active?.getAttribute?.('data-draft') || (active?.classList?.contains('signer') ? 'signer' : '');
     var caret = focus && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
-    content.innerHTML = '<div class="page">' + (this._error ? '<div class="error-text errbar">' + E.esc(this._error) + '</div>' : '') + this._popup(t, data) + html + '</div>';
+    educartablePanelDraw(content, '<div class="page">' + (this._error ? '<div class="error-text errbar">' + E.esc(this._error) + '</div>' : '') + this._popup(t, data) + html + '</div>', other);
+    // A picture that could not be read is asked for again at each drawing
+    for (var box of content.querySelectorAll('.broken')) {
+      box.classList.remove('broken');
+      box.querySelector('.att-error')?.remove();
+      box.querySelector('img[data-src]')?.removeAttribute('src');
+    }
     E.hydrate(content, this._hass, data.entryId);
     if (focus) {
       var again = focus === 'signer' ? content.querySelector('.signer') : content.querySelector('[data-draft="' + CSS.escape(focus) + '"]');
-      if (again) {
+      if (again && again !== this._root.activeElement) {
         again.focus({ preventScroll: true });
         if (caret) again.setSelectionRange?.(caret[0], caret[1]);
       }
@@ -350,19 +358,21 @@ export class EducartablePanel extends HTMLElement {
 
   // The illustrated header: the picture of the tab, its icon in the status colour with the brand as badge, its title with
   // its status pill, a line under it (the children's names on Home) and round glass buttons.
+  // Returns its buttons: they go beside the tabs when the top bar is hidden.
   _renderHeader(t, data, shown) {
     var E = window.Educartable;
     var B = E.banner;
     var banner = this._root.querySelector('.banner');
     var night = B ? B.isNight(this._hass, {}) : false;
-    banner.classList.toggle('night', night);
+    // Written only when they change: the folded bar follows the banner, and would be drawn again
+    if (banner.classList.contains('night') !== night) banner.classList.toggle('night', night);
     var on = (tab) => shown.indexOf(tab) !== -1;
     var st = B ? B.state(data, { show_homework: on('homework'), show_words: on('words') }) : { status: 'idle', kind: 'done', unread: 0 };
     var tab = EDUCARTABLE_TAB_KEYS[this._tab] ? this._tab : 'home';
     var home = tab === 'home';
     var head = hdHeader(E, t, data, tab, night, { shown: shown, closure: this._closure, locale: E.locale(this._hass) });
-    banner.dataset.tab = tab;
-    for (const [name, value] of Object.entries(head.colors)) banner.style.setProperty(name, value);
+    if (banner.dataset.tab !== tab) banner.dataset.tab = tab;
+    for (const [name, value] of Object.entries(head.colors)) if (banner.style.getPropertyValue(name) !== String(value)) banner.style.setProperty(name, value);
     // Drawn again only when it changes, so that its animations go on
     if (this._picture !== head.picture) {
       this._picture = head.picture;
@@ -380,13 +390,12 @@ export class EducartablePanel extends HTMLElement {
       pill = '<span class="status ' + tone + '" title="' + E.esc(head.pill ? text : updated || text) + '"><span class="dot"></span><span class="st">' + E.esc(text) + '</span></span>';
     }
     var line = [home ? who : head.line, home || !head.pill ? updated : ''].filter(Boolean).join(' · ');
-    banner.querySelector('.hinfo').innerHTML =
+    educartablePanelDraw(banner.querySelector('.hinfo'),
       '<div class="logo ' + tone + '" title="' + E.esc(updated || title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + (head.icon || (B ? B.schoolPath : '')) + '"/></svg>' +
       '<span class="brand" aria-hidden="true">' + E.icon + '</span></div>' +
       '<div class="titles"><div class="title-row"><div class="name">' + E.esc(title) + '</div>' + pill + '</div>' +
-      (home && B?.sub && this._closure ? B.sub(line, this._closure, E.esc) : '<div class="sub" title="' + E.esc(line) + '">' + E.esc(line) + '</div>') + '</div>';
-    banner.querySelector('.hbtns').innerHTML =
-      (data ? '<button class="hbtn' + (this._refreshing ? ' spinning' : '') + '" data-action="refresh" aria-label="' + E.esc(t.refresh) + '" title="' + E.esc(t.refresh) + '"><ha-icon icon="mdi:refresh"></ha-icon></button>' : '') +
+      (home && B?.sub && this._closure ? B.sub(line, this._closure, E.esc) : '<div class="sub" title="' + E.esc(line) + '">' + E.esc(line) + '</div>') + '</div>');
+    return (data ? '<button class="hbtn' + (this._refreshing ? ' spinning' : '') + '" data-action="refresh" aria-label="' + E.esc(t.refresh) + '" title="' + E.esc(t.refresh) + '"><ha-icon icon="mdi:refresh"></ha-icon></button>' : '') +
       (data?.url ? '<button class="hbtn" data-action="open" aria-label="' + E.esc(t.open_ent) + '" title="' + E.esc(t.open_ent) + '"><ha-icon icon="mdi:open-in-new"></ha-icon></button>' : '');
   }
 
@@ -1002,7 +1011,7 @@ export class EducartablePanel extends HTMLElement {
     var E = window.Educartable;
     if (!this._settings) {
       this._settings = { loading: true };
-      content.innerHTML = '<div class="page"><ha-circular-progress indeterminate></ha-circular-progress></div>';
+      educartablePanelDraw(content, '<div class="page"><ha-circular-progress indeterminate></ha-circular-progress></div>', true);
       this._hass
         .callWS({ type: 'educartable/settings' })
         .then((res) => {
@@ -1018,20 +1027,27 @@ export class EducartablePanel extends HTMLElement {
     }
     if (this._settings.loading) return;
     if (this._settings.error) {
-      content.innerHTML = '<div class="page"><div class="error-text">' + E.esc(this._settings.error) + '</div></div>';
+      educartablePanelDraw(content, '<div class="page"><div class="error-text">' + E.esc(this._settings.error) + '</div></div>', true);
       return;
     }
     var s = this._settings;
     if (!s.accounts.length) {
-      content.innerHTML = '<div class="page"><div class="empty">' + E.esc(t.no_account) + '</div></div>';
+      educartablePanelDraw(content, '<div class="page"><div class="empty">' + E.esc(t.no_account) + '</div></div>', true);
       return;
     }
     // Home Assistant's own form, with the selectors of the options flow: same look and checks as everywhere else.
-    content.innerHTML = '<div class="page">' + (s.admin ? '' : '<div class="empty">' + E.esc(t.admin_only) + '</div>') +
+    var html = '<div class="page">' + (s.admin ? '' : '<div class="empty">' + E.esc(t.admin_only) + '</div>') +
       s.accounts.map((acc) => this._box(acc.title,
         '<div class="form" data-entry="' + E.esc(acc.entry_id) + '"></div>' +
         (s.admin ? '<div class="popup-actions"><span class="msg"></span><button class="act" data-action="save" data-entry="' + E.esc(acc.entry_id) + '">' + E.esc(t.save) + '</button></div>' : ''),
         true) + (s.admin ? this._followBox(acc, t) : '')).join('') + '</div>';
+    // The same forms (an update of the sensors): they stay, with what is being typed and their message
+    if (content.drawnHtml === html && this._formsOf === s) {
+      for (var shown of content.querySelectorAll('ha-form')) shown.hass = this._hass;
+      return;
+    }
+    this._formsOf = s;
+    educartablePanelDraw(content, html, true);
     var labels = { scan_interval: t.settings_scan, homework_days: t.settings_days, notify_services: t.settings_notify, show_panel: t.settings_panel, panel_tabs: t.settings_tabs, hide_header: t.settings_hide_header, phone_header: t.phone_header };
     var helpers = { scan_interval: t.settings_scan_hint, notify_services: t.settings_notify_hint, hide_header: t.settings_hide_header_hint };
     s.accounts.forEach((acc) => {

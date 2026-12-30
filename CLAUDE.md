@@ -109,6 +109,8 @@ carries the new version, updated together in one commit:
   that the same data gives the same picture) and `header-icons.js`. The cards keep theirs (`illustrated-header.js`).
 - The modules share one scope once assembled (a classic script): keep top-level names unique across them. A new module
   must be listed in its `index.js`, in load order.
+- `keep-drawn.js` draws the panel in place (`educartablePanelDraw`): never set `innerHTML` nor remove by hand a part it draws, or the next
+  drawing starts from markup that is no longer there.
 - The release adds a `.gz` next to each JavaScript file: Home Assistant serves it in the file's place. Replacing a file of an
   installed release by hand means removing its `.gz` too.
 
