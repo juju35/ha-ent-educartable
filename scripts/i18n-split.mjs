@@ -152,21 +152,41 @@ var ${ns} = (() => {
   const data = {};
   const loads = {};
   const tags = new Set();
-  let base;
-  const baseUrl = () => {
-    if (base !== undefined) return base;
-    base = null;
-    const re = /\\/(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&")).join("|")})\\.js(\\?|$)/;
+  // This bundle's own URL, read from the stack of an error raised while it runs: a dashboard resource is a
+  // module, where document.currentScript is null; the list of the files the page has loaded stops at 250, and
+  // another card may ship a file of the same name.
+  const NAME = /\\/(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&")).join("|")})\\.js(\\?|$)/;
+  const SELF = (() => {
+    try {
+      const stack = new Error().stack || "";
+      for (const m of stack.matchAll(/(https?:\\/\\/[^\\s()@]+?\\.js(?:\\?[^\\s():]*)?):\\d+(?::\\d+)?/g)) if (NAME.test(m[1])) return m[1];
+    } catch (_err) {
+      /* no stack */
+    }
+    return null;
+  })();
+  let bases;
+  // Where the language files may be: next to this bundle first, then next to any loaded file of the same name.
+  const baseUrls = () => {
+    if (bases) return bases;
+    const found = SELF ? [SELF] : [];
     try {
       const src = document.currentScript?.src;
-      if (src && re.test(src)) base = src;
-      const entries = base ? [] : performance.getEntriesByType("resource");
-      for (let i = entries.length - 1; i >= 0 && !base; i--) if (re.test(entries[i].name)) base = entries[i].name;
-      if (!base) for (const s of document.querySelectorAll("script[src]")) if (re.test(s.src)) base = s.src;
+      if (src && NAME.test(src)) found.push(src);
+      const entries = performance.getEntriesByType("resource");
+      for (let i = entries.length - 1; i >= 0; i--) if (NAME.test(entries[i].name)) found.push(entries[i].name);
+      for (const s of document.querySelectorAll("script[src]")) if (NAME.test(s.src)) found.push(s.src);
     } catch (_err) {
       /* no DOM */
     }
-    return base;
+    const seen = new Set();
+    bases = found.filter((u) => {
+      const dir = new URL(".", u).href;
+      if (seen.has(dir)) return false;
+      seen.add(dir);
+      return true;
+    });
+    return bases;
   };
   const own = [];
   const compose = ${COMPOSE};
@@ -213,16 +233,19 @@ var ${ns} = (() => {
   const fails = {};
   const load = (lang) => {
     if (!LANGS.has(lang) || loads[lang]) return loads[lang];
-    const url = baseUrl();
-    if (!url) {
+    const urls = baseUrls();
+    if (!urls.length) {
       // Bundle injected as content (screenshot harness): no file to fetch, English stays.
       loads[lang] = Promise.resolve();
       return undefined;
     }
-    // A retry asks for a new URL: a browser may keep a failed module import for its URL.
+    // A retry asks for new URLs: a browser may keep a failed module import for its URL.
     const n = fails[lang] || 0;
-    const file = new URL(\`${stem}.i18n.\${lang}.js?v=${version}\${n ? \`&retry=\${n}\` : ""}\`, url).href;
-    loads[lang] = import(file).then(
+    const attempt = (i) =>
+      import(new URL(\`${stem}.i18n.\${lang}.js?v=${version}\${n ? \`&retry=\${n}\` : ""}\`, urls[i]).href).catch((err) =>
+        i + 1 < urls.length ? attempt(i + 1) : Promise.reject(err),
+      );
+    loads[lang] = attempt(0).then(
       (m) => {
         data[lang] = m.default;
         tables.forEach((_t, i) => compose(tables, own, SPREADS, data, lang, i));
