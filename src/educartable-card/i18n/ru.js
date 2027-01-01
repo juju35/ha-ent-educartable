@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Элементов в разделе",
   editor_language: "Язык",
   editor_lang_auto: "Автоматически",
+  editor_animations: 'Анимации',
   editor_illustration: 'Анимированная иллюстрация',
   editor_illustration_theme: 'Тема иллюстрации',
   theme_auto: 'Автоматически: ночь при тёмной теме, день при светлой теме',

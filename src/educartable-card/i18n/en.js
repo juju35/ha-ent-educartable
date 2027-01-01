@@ -78,6 +78,7 @@ export default {
   editor_max_items: 'Items per section',
   editor_language: 'Language',
   editor_lang_auto: 'Automatic',
+  editor_animations: 'Animations',
   editor_illustration: 'Animated illustration',
   editor_illustration_theme: 'Illustration theme',
   theme_auto: 'Automatic: night with a dark theme, day with a light theme',

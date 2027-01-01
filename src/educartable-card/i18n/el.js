@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Στοιχεία ανά ενότητα",
   editor_language: "Γλώσσα",
   editor_lang_auto: "Αυτόματα",
+  editor_animations: 'Κινούμενα σχέδια',
   editor_illustration: 'Κινούμενη εικονογράφηση',
   editor_illustration_theme: 'Θέμα εικονογράφησης',
   theme_auto: 'Αυτόματο: νύχτα με σκούρο θέμα, μέρα με ανοιχτό θέμα',

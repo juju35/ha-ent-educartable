@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Elementer pr. sektion",
   editor_language: "Sprog",
   editor_lang_auto: "Automatisk",
+  editor_animations: 'Animationer',
   editor_illustration: 'Animeret illustration',
   editor_illustration_theme: 'Illustrationens tema',
   theme_auto: 'Automatisk: nat med et mørkt tema, dag med et lyst tema',

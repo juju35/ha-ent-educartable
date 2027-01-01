@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Stavki po odeljku",
   editor_language: "Jezik",
   editor_lang_auto: "Automatski",
+  editor_animations: 'Animacije',
   editor_illustration: 'Animirana ilustracija',
   editor_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Automatski: noć uz tamnu temu, dan uz svetlu temu',

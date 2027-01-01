@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Položky na sekciu",
   editor_language: "Jazyk",
   editor_lang_auto: "Automaticky",
+  editor_animations: 'Animácie',
   editor_illustration: 'Animovaná ilustrácia',
   editor_illustration_theme: 'Téma ilustrácie',
   theme_auto: 'Automaticky: noc s tmavou témou, deň so svetlou témou',

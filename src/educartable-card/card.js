@@ -426,7 +426,7 @@ export class EducartableCard extends HTMLElement {
       return;
     }
     if (this._compact()) this._setZoom?.(true);
-    this._root.querySelector(`[data-section="${tab}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    this._root.querySelector(`[data-section="${tab}"]`)?.scrollIntoView({ block: 'nearest', behavior: this._config.animations === false ? 'auto' : 'smooth' });
   }
 
   _toggleRow(key) {

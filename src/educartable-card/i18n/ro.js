@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Elemente pe secțiune",
   editor_language: "Limbă",
   editor_lang_auto: "Automat",
+  editor_animations: 'Animații',
   editor_illustration: 'Ilustrație animată',
   editor_illustration_theme: 'Tema ilustrației',
   theme_auto: 'Automat: noapte cu o temă întunecată, zi cu o temă luminoasă',

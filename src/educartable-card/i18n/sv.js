@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Objekt per avsnitt",
   editor_language: "Språk",
   editor_lang_auto: "Automatiskt",
+  editor_animations: 'Animationer',
   editor_illustration: 'Animerad illustration',
   editor_illustration_theme: 'Illustrationens tema',
   theme_auto: 'Automatiskt: natt med ett mörkt tema, dag med ett ljust tema',
