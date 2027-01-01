@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Elementi na razdelek",
   editor_language: "Jezik",
   editor_lang_auto: "Samodejno",
+  editor_animations: 'Animacije',
   editor_illustration: 'Animirana ilustracija',
   editor_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Samodejno: noč s temno temo, dan s svetlo temo',

@@ -154,6 +154,7 @@ type: custom:educartable-card
 | `show_empty` | `false` | Keep the sections with nothing to show (the homework section always stays) |
 | `max_items` | `5` | Items per section |
 | `illustration` | `true` | Illustrated header: a nursery school playground with what is waiting (the envelope of the liaison book to sign or the sheet of the homework, with their number), the school icon in the status colour (blue: things to deal with, grey: all done, amber: partly updated, red: unavailable, the picture in grey); `false` keeps the classic header |
+| `animations` | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `language` | Auto | Force language: `en`, `fr`, `de`, `es`, `sr`, `sr-Latn`, `it`, `nl`, `pt`, `pl`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv` or `el` (auto-detects from HA settings) |
 

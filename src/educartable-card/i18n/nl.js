@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Items per sectie",
   editor_language: "Taal",
   editor_lang_auto: "Automatisch",
+  editor_animations: 'Animaties',
   editor_illustration: 'Geanimeerde illustratie',
   editor_illustration_theme: 'Thema van de illustratie',
   theme_auto: 'Automatisch: nacht met een donker thema, dag met een licht thema',

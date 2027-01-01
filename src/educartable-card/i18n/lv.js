@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Elementi sadaļā",
   editor_language: "Valoda",
   editor_lang_auto: "Automātiski",
+  editor_animations: 'Animācijas',
   editor_illustration: 'Animēta ilustrācija',
   editor_illustration_theme: 'Ilustrācijas motīvs',
   theme_auto: 'Automātiski: nakts ar tumšu tēmu, diena ar gaišu tēmu',

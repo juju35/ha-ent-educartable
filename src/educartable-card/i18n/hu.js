@@ -77,6 +77,7 @@ export default {
   editor_max_items: "Elemek szakaszonként",
   editor_language: "Nyelv",
   editor_lang_auto: "Automatikus",
+  editor_animations: 'Animációk',
   editor_illustration: 'Animált illusztráció',
   editor_illustration_theme: 'Az illusztráció témája',
   theme_auto: 'Automatikus: éjszaka sötét témával, nappal világos témával',
